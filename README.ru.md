@@ -141,10 +141,10 @@ tests/        vercel.json (заголовки, адреса) и статичны
 ([решение 0011](docs/ru/decisions/0011-feature-sliced-design.md)). Это проверяет тест.
 
 Подробнее — в [docs/ru](docs/ru): [описание продукта](docs/ru/product-brief.md),
-[решения](docs/ru/decisions), [версии](docs/ru/releases),
-[дневник разработки](docs/ru/diary.md) и [заметки про iPhone](docs/ru/ios-notes.md) —
-что Safari и приложение с экрана «Домой» делают со шторками и клавиатурой. Как вносить
-изменения — в [CONTRIBUTING](CONTRIBUTING.ru.md).
+[решения](docs/ru/decisions), [дневник разработки](docs/ru/diary.md) и
+[заметки про iPhone](docs/ru/ios-notes.md) — что Safari и приложение с экрана «Домой»
+делают со шторками и клавиатурой. Что менялось в каждой версии — в [Releases](https://github.com/mihairu-code/food-stock/releases) и
+[CHANGELOG](CHANGELOG.md), как вносить изменения — в [CONTRIBUTING](CONTRIBUTING.ru.md).
 
 ## Лицензия
 

@@ -112,5 +112,5 @@ Vercel builds the app straight from GitHub.
 ## Docs
 
 A notable decision gets a short record in `docs/*/decisions` (context, options, decision,
-consequences). Each release gets notes in `docs/*/releases` and a line in
-`CHANGELOG.md`. Russian and English are kept in sync.
+consequences). Each release gets a GitHub release (notes in English, then Russian below
+a rule) and a line in `CHANGELOG.md`. Russian and English are kept in sync.

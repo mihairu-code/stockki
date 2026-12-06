@@ -141,10 +141,10 @@ one layer don't know each other, from outside a slice is reached only through it
 checks it.
 
 More in [docs/en](docs/en): the [product brief](docs/en/product-brief.md),
-[decisions](docs/en/decisions), [release notes](docs/en/releases), a
-[dev diary](docs/en/diary.md) and [iPhone notes](docs/en/ios-notes.md) — what Safari
-and the Home Screen app do to sheets and the keyboard. How to make changes is in
-[CONTRIBUTING](CONTRIBUTING.md).
+[decisions](docs/en/decisions), a [dev diary](docs/en/diary.md) and
+[iPhone notes](docs/en/ios-notes.md) — what Safari and the Home Screen app do to sheets
+and the keyboard. What changed in each version is in [Releases](https://github.com/mihairu-code/food-stock/releases) and
+[CHANGELOG](CHANGELOG.md), how to make changes is in [CONTRIBUTING](CONTRIBUTING.md).
 
 ## License
 
