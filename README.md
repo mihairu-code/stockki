@@ -1,5 +1,7 @@
 # Stockki
 
+[![CI](https://github.com/mihairu-code/food-stock/actions/workflows/ci.yml/badge.svg)](https://github.com/mihairu-code/food-stock/actions/workflows/ci.yml)
+
 A shared home pantry and shopping list, as a PWA for phones. In Russian, English, Japanese
 and Vietnamese. [По-русски](README.ru.md)
 

@@ -1,5 +1,7 @@
 # Stockki
 
+[![CI](https://github.com/mihairu-code/food-stock/actions/workflows/ci.yml/badge.svg)](https://github.com/mihairu-code/food-stock/actions/workflows/ci.yml)
+
 Общий список продуктов дома и покупок — PWA для телефона. На русском, английском,
 японском и вьетнамском. [In English](README.md)
 
