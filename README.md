@@ -1,6 +1,10 @@
 # Stockki
 
 [![CI](https://github.com/mihairu-code/stockki/actions/workflows/ci.yml/badge.svg)](https://github.com/mihairu-code/stockki/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/mihairu-code/stockki)](https://github.com/mihairu-code/stockki/releases)
+[![License: MIT](https://img.shields.io/github/license/mihairu-code/stockki)](LICENSE)
+
+<img src="docs/screenshots/banner-en.png" alt="Stockki: Home, the shopping list, adding a product and Home in the dark theme">
 
 A shared home pantry and shopping list, as a PWA for phones. In Russian, English, Japanese
 and Vietnamese. [По-русски](README.ru.md)
@@ -36,13 +40,6 @@ the shopping list by itself and comes back to its section once bought. Sections 
 your own — "Fridge", "Pantry", "Snacks". Several people share one home and see each
 other's changes live. One person can keep several homes.
 
-<p>
-  <img src="docs/screenshots/home.jpg" width="200" alt="Home: sections with products and stock dots">
-  <img src="docs/screenshots/shopping.jpg" width="200" alt="Shopping list">
-  <img src="docs/screenshots/add-product.jpg" width="200" alt="Adding a product: icon suggested from the name, section tiles">
-  <img src="docs/screenshots/home-dark.jpg" width="200" alt="Home in the dark theme">
-</p>
-
 What's in it:
 
 - no sign-up: a home is created on first launch, other people join with a one-time link;
@@ -58,10 +55,6 @@ What's in it:
   a "not by colour alone" mode for the stock dots, four languages;
 - an install guide for every device, with a choice of seven app icons before installing;
 - a feedback form in the settings that shows everything it sends before sending.
-
-Stack: React 19 + TypeScript + Vite, React Router, TanStack Query, Supabase
-(Postgres + Auth + Realtime), dnd-kit, `vite-plugin-pwa`. Structure — Feature-Sliced
-Design.
 
 ## Run
 

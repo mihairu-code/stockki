@@ -1,6 +1,10 @@
 # Stockki
 
 [![CI](https://github.com/mihairu-code/stockki/actions/workflows/ci.yml/badge.svg)](https://github.com/mihairu-code/stockki/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/mihairu-code/stockki)](https://github.com/mihairu-code/stockki/releases)
+[![License: MIT](https://img.shields.io/github/license/mihairu-code/stockki)](LICENSE)
+
+<img src="docs/screenshots/banner-ru.png" alt="Stockki: дом, список покупок, добавление продукта и дом в тёмной теме">
 
 Общий список продуктов дома и покупок — PWA для телефона. На русском, английском,
 японском и вьетнамском. [In English](README.md)
@@ -36,13 +40,6 @@
 Разделы свои — «Холодильник», «Шкаф», «Вкусняшки». Несколько человек ведут один дом
 и сразу видят изменения друг друга. У одного человека может быть несколько домов.
 
-<p>
-  <img src="docs/screenshots/home.jpg" width="200" alt="Дом: разделы с продуктами и точками наличия">
-  <img src="docs/screenshots/shopping.jpg" width="200" alt="Список покупок">
-  <img src="docs/screenshots/add-product.jpg" width="200" alt="Добавление продукта: иконка по названию, плитки разделов">
-  <img src="docs/screenshots/home-dark.jpg" width="200" alt="Дом в тёмной теме">
-</p>
-
 Что внутри:
 
 - без регистрации: дом создаётся при первом запуске, другие люди вступают по одноразовой
@@ -58,10 +55,6 @@
   режим «различать не только цветом» для точек наличия, четыре языка;
 - инструкция по установке под каждое устройство и выбор одной из семи иконок перед ней;
 - форма отзыва в настройках, которая перед отправкой показывает всё, что уходит.
-
-Стек: React 19 + TypeScript + Vite, React Router, TanStack Query, Supabase
-(Postgres + Auth + Realtime), dnd-kit, `vite-plugin-pwa`. Структура — Feature-Sliced
-Design.
 
 ## Запуск
 
