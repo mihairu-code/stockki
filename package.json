@@ -6,7 +6,7 @@
   "homepage": "https://stockki.vercel.app",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mihairu-code/food-stock.git"
+    "url": "git+https://github.com/mihairu-code/stockki.git"
   },
   "license": "MIT",
   "author": "mihairu-code",

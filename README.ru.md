@@ -1,6 +1,6 @@
 # Stockki
 
-[![CI](https://github.com/mihairu-code/food-stock/actions/workflows/ci.yml/badge.svg)](https://github.com/mihairu-code/food-stock/actions/workflows/ci.yml)
+[![CI](https://github.com/mihairu-code/stockki/actions/workflows/ci.yml/badge.svg)](https://github.com/mihairu-code/stockki/actions/workflows/ci.yml)
 
 Общий список продуктов дома и покупок — PWA для телефона. На русском, английском,
 японском и вьетнамском. [In English](README.md)
@@ -143,7 +143,7 @@ tests/        vercel.json (заголовки, адреса) и статичны
 Подробнее — в [docs/ru](docs/ru): [описание продукта](docs/ru/product-brief.md),
 [решения](docs/ru/decisions), [дневник разработки](docs/ru/diary.md) и
 [заметки про iPhone](docs/ru/ios-notes.md) — что Safari и приложение с экрана «Домой»
-делают со шторками и клавиатурой. Что менялось в каждой версии — в [Releases](https://github.com/mihairu-code/food-stock/releases) и
+делают со шторками и клавиатурой. Что менялось в каждой версии — в [Releases](https://github.com/mihairu-code/stockki/releases) и
 [CHANGELOG](CHANGELOG.md), как вносить изменения — в [CONTRIBUTING](CONTRIBUTING.ru.md).
 
 ## Лицензия

@@ -1,6 +1,6 @@
 # Stockki
 
-[![CI](https://github.com/mihairu-code/food-stock/actions/workflows/ci.yml/badge.svg)](https://github.com/mihairu-code/food-stock/actions/workflows/ci.yml)
+[![CI](https://github.com/mihairu-code/stockki/actions/workflows/ci.yml/badge.svg)](https://github.com/mihairu-code/stockki/actions/workflows/ci.yml)
 
 A shared home pantry and shopping list, as a PWA for phones. In Russian, English, Japanese
 and Vietnamese. [По-русски](README.ru.md)
@@ -143,7 +143,7 @@ checks it.
 More in [docs/en](docs/en): the [product brief](docs/en/product-brief.md),
 [decisions](docs/en/decisions), a [dev diary](docs/en/diary.md) and
 [iPhone notes](docs/en/ios-notes.md) — what Safari and the Home Screen app do to sheets
-and the keyboard. What changed in each version is in [Releases](https://github.com/mihairu-code/food-stock/releases) and
+and the keyboard. What changed in each version is in [Releases](https://github.com/mihairu-code/stockki/releases) and
 [CHANGELOG](CHANGELOG.md), how to make changes is in [CONTRIBUTING](CONTRIBUTING.md).
 
 ## License
