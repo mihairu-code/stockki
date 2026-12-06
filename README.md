@@ -1,10 +1,34 @@
 # Stockki
 
+[![CI](https://github.com/mihairu-code/stockki/actions/workflows/ci.yml/badge.svg)](https://github.com/mihairu-code/stockki/actions/workflows/ci.yml)
+
 A shared home pantry and shopping list, as a PWA for phones. In Russian, English, Japanese
 and Vietnamese. [По-русски](README.ru.md)
 
 **Live:** [stockki.vercel.app](https://stockki.vercel.app) ·
 [about](https://stockki.vercel.app/about) · [data and privacy](https://stockki.vercel.app/privacy)
+
+**Status:** finished and maintained. I closed active development in December 2026 at 1.11;
+bugs still get fixed.
+
+**What's interesting in the code:**
+
+- **The iPhone keyboard.** Sheets stand right on the keyboard in Safari and in the Home
+  Screen app; what it took is in the [iPhone notes](docs/en/ios-notes.md) and
+  [decision 0010](docs/en/decisions/0010-sheet-from-current-viewport.md).
+- **Old versions don't break.** During a deploy the old and the new app share one database,
+  so migrations only add ([decision 0004](docs/en/decisions/0004-safe-updates.md)).
+- **RLS and migrations under test.** Every migration and access policy runs on embedded
+  Postgres (PGlite) as part of `npm test` — [supabase/tests](supabase/tests).
+- **FSD boundaries are a test.** [`fsdBoundaries.test.ts`](src/app/fsdBoundaries.test.ts)
+  fails if a layer imports upwards or a slice is reached past its `index.ts`
+  ([decision 0011](docs/en/decisions/0011-feature-sliced-design.md)).
+- **No sign-up first, Google later.** A home exists from the first launch; signing in with
+  Google moves the device's data into the account
+  ([decision 0005](docs/en/decisions/0005-google-account-merge.md)).
+- **Realtime straight into the cache.** Other people's changes patch the TanStack Query
+  cache instead of refetching everything
+  ([decision 0013](docs/en/decisions/0013-realtime-into-cache-kept-tabs.md)).
 
 Every product has two independent marks: whether it's at home (a dot on the icon) and
 whether it's on the shopping list (the "+ / −" button). A product that runs out goes to
@@ -30,12 +54,10 @@ What's in it:
 - swipe for edit and delete, delete with "Undo", one name — one thing across home and
   shopping; search over the home at the bottom of the screen, under the thumb;
 - getting started in five spotlight windows, then tips over the first days;
-- a sheet that stays above the iPhone keyboard (more in [iPhone notes](docs/en/ios-notes.md));
 - light and dark themes, ten accent colors, a koi pond, dots or a plain background,
   a "not by colour alone" mode for the stock dots, four languages;
 - an install guide for every device, with a choice of seven app icons before installing;
-- a feedback form in the settings that shows everything it sends before sending;
-- old versions keep working against the same database while a new one rolls out.
+- a feedback form in the settings that shows everything it sends before sending.
 
 Stack: React 19 + TypeScript + Vite, React Router, TanStack Query, Supabase
 (Postgres + Auth + Realtime), dnd-kit, `vite-plugin-pwa`. Structure — Feature-Sliced
@@ -110,6 +132,7 @@ src/
 supabase/
   migrations/ schema, RLS policies, RPC
   tests/      migrations + RLS checked on PGlite
+tests/        vercel.json (headers, routing) and the static pages in public/
 ```
 
 Layers follow Feature-Sliced Design: a layer imports only the layers below it, slices of
@@ -118,10 +141,10 @@ one layer don't know each other, from outside a slice is reached only through it
 checks it.
 
 More in [docs/en](docs/en): the [product brief](docs/en/product-brief.md),
-[decisions](docs/en/decisions), [release notes](docs/en/releases), a
-[dev diary](docs/en/diary.md) and [iPhone notes](docs/en/ios-notes.md) — what Safari
-and the Home Screen app do to sheets and the keyboard. How to make changes is in
-[CONTRIBUTING](CONTRIBUTING.md).
+[decisions](docs/en/decisions), a [dev diary](docs/en/diary.md) and
+[iPhone notes](docs/en/ios-notes.md) — what Safari and the Home Screen app do to sheets
+and the keyboard. What changed in each version is in [Releases](https://github.com/mihairu-code/stockki/releases) and
+[CHANGELOG](CHANGELOG.md), how to make changes is in [CONTRIBUTING](CONTRIBUTING.md).
 
 ## License
 

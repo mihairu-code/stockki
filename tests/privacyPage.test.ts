@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { LANGS } from '@/shared/i18n'
 
-const ROOT = join(import.meta.dirname, '../..')
+const ROOT = join(import.meta.dirname, '..')
 const page = readFileSync(join(ROOT, 'public/privacy.html'), 'utf8')
 
 describe('страница «Данные и приватность»', () => {

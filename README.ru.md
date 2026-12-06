@@ -1,10 +1,34 @@
 # Stockki
 
+[![CI](https://github.com/mihairu-code/stockki/actions/workflows/ci.yml/badge.svg)](https://github.com/mihairu-code/stockki/actions/workflows/ci.yml)
+
 Общий список продуктов дома и покупок — PWA для телефона. На русском, английском,
 японском и вьетнамском. [In English](README.md)
 
 **Открыть:** [stockki.vercel.app](https://stockki.vercel.app) ·
 [о приложении](https://stockki.vercel.app/about) · [данные и приватность](https://stockki.vercel.app/privacy)
+
+**Статус:** проект завершён и поддерживается. Активную разработку закрыл в декабре 2026
+на версии 1.11, ошибки по-прежнему чиню.
+
+**Что интересного в коде:**
+
+- **Клавиатура iPhone.** Шторки стоят прямо на клавиатуре в Safari и в приложении с экрана
+  «Домой»; чего это стоило — в [заметках про iPhone](docs/ru/ios-notes.md) и
+  [решении 0010](docs/ru/decisions/0010-sheet-from-current-viewport.md).
+- **Старые версии не ломаются.** Пока идёт выкладка, старое и новое приложение работают с
+  одной базой, поэтому миграции только добавляют
+  ([решение 0004](docs/ru/decisions/0004-safe-updates.md)).
+- **RLS и миграции под тестами.** Все миграции и политики доступа прогоняются на встроенном
+  Postgres (PGlite) в `npm test` — [supabase/tests](supabase/tests).
+- **Границы FSD проверяет тест.** [`fsdBoundaries.test.ts`](src/app/fsdBoundaries.test.ts)
+  падает, если слой импортирует верхний или в слайс заходят мимо его `index.ts`
+  ([решение 0011](docs/ru/decisions/0011-feature-sliced-design.md)).
+- **Сначала без регистрации, потом Google.** Дом есть с первого запуска; вход через Google
+  переносит данные устройства в аккаунт
+  ([решение 0005](docs/ru/decisions/0005-google-account-merge.md)).
+- **Realtime прямо в кеш.** Изменения других людей правят кеш TanStack Query, а не
+  перезапрашивают всё ([решение 0013](docs/ru/decisions/0013-realtime-into-cache-kept-tabs.md)).
 
 У продукта две независимые отметки: есть ли он дома (точка на иконке) и лежит ли
 в покупках (кнопка «+ / −»). Закончившийся продукт сам попадает в покупки
@@ -30,13 +54,10 @@
 - свайп для правки и удаления, удаление с «Вернуть», одно название — одна вещь дома и
   в покупках; поиск по дому внизу экрана, под большим пальцем;
 - знакомство с приложением в пяти окнах с подсветкой, дальше — советы в первые дни;
-- шторка, которая стоит над клавиатурой iPhone (подробнее — в
-  [заметках про iPhone](docs/ru/ios-notes.md));
 - светлая и тёмная темы, десять акцентных цветов, фон с карпами, точками или однотонный,
   режим «различать не только цветом» для точек наличия, четыре языка;
 - инструкция по установке под каждое устройство и выбор одной из семи иконок перед ней;
-- форма отзыва в настройках, которая перед отправкой показывает всё, что уходит;
-- старые версии работают с той же базой, пока выкатывается новая.
+- форма отзыва в настройках, которая перед отправкой показывает всё, что уходит.
 
 Стек: React 19 + TypeScript + Vite, React Router, TanStack Query, Supabase
 (Postgres + Auth + Realtime), dnd-kit, `vite-plugin-pwa`. Структура — Feature-Sliced
@@ -112,6 +133,7 @@ src/
 supabase/
   migrations/ схема, политики RLS, RPC
   tests/      миграции и RLS на PGlite
+tests/        vercel.json (заголовки, адреса) и статичные страницы из public/
 ```
 
 Слои — по Feature-Sliced Design: слой импортирует только нижние, слайсы одного слоя друг
@@ -119,10 +141,10 @@ supabase/
 ([решение 0011](docs/ru/decisions/0011-feature-sliced-design.md)). Это проверяет тест.
 
 Подробнее — в [docs/ru](docs/ru): [описание продукта](docs/ru/product-brief.md),
-[решения](docs/ru/decisions), [версии](docs/ru/releases),
-[дневник разработки](docs/ru/diary.md) и [заметки про iPhone](docs/ru/ios-notes.md) —
-что Safari и приложение с экрана «Домой» делают со шторками и клавиатурой. Как вносить
-изменения — в [CONTRIBUTING](CONTRIBUTING.ru.md).
+[решения](docs/ru/decisions), [дневник разработки](docs/ru/diary.md) и
+[заметки про iPhone](docs/ru/ios-notes.md) — что Safari и приложение с экрана «Домой»
+делают со шторками и клавиатурой. Что менялось в каждой версии — в [Releases](https://github.com/mihairu-code/stockki/releases) и
+[CHANGELOG](CHANGELOG.md), как вносить изменения — в [CONTRIBUTING](CONTRIBUTING.ru.md).
 
 ## Лицензия
 

@@ -52,7 +52,7 @@
   before the first paint; its CSP hash in `vercel.json` updated).
 - The accent circles in the settings are a sideways-scrolling strip with a fading right
   edge; the picked circle is centred on open.
-- Accent palette and the rules for a new accent in `docs/design/style-guide.md`.
+- Accent palette and the rules for a new accent in `docs/*/decisions/0028-accents.md`.
 
 ## 1.8.6 — 2026-12-04
 
