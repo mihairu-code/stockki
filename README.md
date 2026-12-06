@@ -132,6 +132,7 @@ src/
 supabase/
   migrations/ schema, RLS policies, RPC
   tests/      migrations + RLS checked on PGlite
+tests/        vercel.json (headers, routing) and the static pages in public/
 ```
 
 Layers follow Feature-Sliced Design: a layer imports only the layers below it, slices of

@@ -133,6 +133,7 @@ src/
 supabase/
   migrations/ схема, политики RLS, RPC
   tests/      миграции и RLS на PGlite
+tests/        vercel.json (заголовки, адреса) и статичные страницы из public/
 ```
 
 Слои — по Feature-Sliced Design: слой импортирует только нижние, слайсы одного слоя друг
