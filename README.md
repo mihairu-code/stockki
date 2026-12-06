@@ -4,7 +4,7 @@
 [![Release](https://img.shields.io/github/v/release/mihairu-code/stockki)](https://github.com/mihairu-code/stockki/releases)
 [![License: MIT](https://img.shields.io/github/license/mihairu-code/stockki)](LICENSE)
 
-<img src="docs/screenshots/banner-en.png" alt="Stockki: Home, the shopping list, adding a product and Home in the dark theme">
+<img src="docs/screenshots/banner-en.jpg" alt="Stockki: Home in a phone frame, adding a product, and Home and Shopping in the dark theme">
 
 A shared home pantry and shopping list, as a PWA for phones. In Russian, English, Japanese
 and Vietnamese. [По-русски](README.ru.md)
