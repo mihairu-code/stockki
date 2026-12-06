@@ -8,6 +8,9 @@ and Vietnamese. [По-русски](README.ru.md)
 **Live:** [stockki.vercel.app](https://stockki.vercel.app) ·
 [about](https://stockki.vercel.app/about) · [data and privacy](https://stockki.vercel.app/privacy)
 
+**Status:** finished and maintained. I closed active development in December 2026 at 1.11;
+bugs still get fixed.
+
 Every product has two independent marks: whether it's at home (a dot on the icon) and
 whether it's on the shopping list (the "+ / −" button). A product that runs out goes to
 the shopping list by itself and comes back to its section once bought. Sections are
