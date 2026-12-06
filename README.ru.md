@@ -1,6 +1,8 @@
 # Stockki
 
 [![CI](https://github.com/mihairu-code/stockki/actions/workflows/ci.yml/badge.svg)](https://github.com/mihairu-code/stockki/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/mihairu-code/stockki)](https://github.com/mihairu-code/stockki/releases)
+[![License: MIT](https://img.shields.io/github/license/mihairu-code/stockki)](LICENSE)
 
 <img src="docs/screenshots/banner-ru.png" alt="Stockki: дом, список покупок, добавление продукта и дом в тёмной теме">
 
