@@ -4,7 +4,7 @@
 [![Release](https://img.shields.io/github/v/release/mihairu-code/stockki)](https://github.com/mihairu-code/stockki/releases)
 [![License: MIT](https://img.shields.io/github/license/mihairu-code/stockki)](LICENSE)
 
-<img src="docs/screenshots/banner-ru.png" alt="Stockki: дом, список покупок, добавление продукта и дом в тёмной теме">
+<img src="docs/screenshots/banner-ru.jpg" alt="Stockki: дом в рамке телефона, добавление продукта, дом и покупки в тёмной теме">
 
 Общий список продуктов дома и покупок — PWA для телефона. На русском, английском,
 японском и вьетнамском. [In English](README.md)
