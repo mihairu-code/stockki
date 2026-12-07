@@ -29,42 +29,43 @@ interface Appearance {
   background: Background
 }
 
-/* Те же ключи читает скрипт в index.html: тема ставится до первой отрисовки, без мигания. */
-const THEME_KEY = 'home-stock:theme'
-const ACCENT_KEY = 'home-stock:accent'
-const ICON_KEY = 'home-stock:app-icon'
-/* Система не сообщает вебу о нарушениях цветового зрения, поэтому режим только ручной. */
-const COLOR_SAFE_KEY = 'home-stock:color-safe'
-const DOT_PLACE_KEY = 'home-stock:dot-place'
-const MINIMAL_KEY = 'home-stock:minimal'
-/* Ключ читает и скрипт в index.html: фон не мигает точками перед карпами. */
-const BACKGROUND_KEY = 'home-stock:background'
+const STORAGE_KEYS = {
+  /* Тему, акцент и фон читает и скрипт в index.html: всё ставится до первой отрисовки, без мигания. */
+  theme: 'home-stock:theme',
+  accent: 'home-stock:accent',
+  icon: 'home-stock:app-icon',
+  /* Система не сообщает вебу о нарушениях цветового зрения, поэтому режим только ручной. */
+  colorSafe: 'home-stock:color-safe',
+  dotPlace: 'home-stock:dot-place',
+  minimal: 'home-stock:minimal',
+  background: 'home-stock:background',
+} as const
 
 const systemDark = window.matchMedia('(prefers-color-scheme: dark)')
 
 /** Убранный акцент заменяется и перезаписывается, чтобы замена случилась один раз. */
 function readAccent(): Accent {
-  const stored = readStored(ACCENT_KEY)
+  const stored = readStored(STORAGE_KEYS.accent)
   const replacement = stored === null ? undefined : RETIRED_ACCENTS.get(stored)
   if (replacement) {
-    writeStored(ACCENT_KEY, replacement)
+    writeStored(STORAGE_KEYS.accent, replacement)
     return replacement
   }
   return ACCENTS.includes(stored as Accent) ? (stored as Accent) : 'green'
 }
 
 function read(): Appearance {
-  const theme = readStored(THEME_KEY)
-  const icon = readStored(ICON_KEY)
-  const dotPlace = readStored(DOT_PLACE_KEY)
-  const background = readStored(BACKGROUND_KEY)
+  const theme = readStored(STORAGE_KEYS.theme)
+  const icon = readStored(STORAGE_KEYS.icon)
+  const dotPlace = readStored(STORAGE_KEYS.dotPlace)
+  const background = readStored(STORAGE_KEYS.background)
   return {
     theme: theme === 'light' || theme === 'dark' ? theme : 'auto',
     accent: readAccent(),
     icon: APP_ICONS.includes(icon as AppIcon) ? (icon as AppIcon) : DEFAULT_APP_ICON,
-    colorSafe: readStored(COLOR_SAFE_KEY) === 'on',
+    colorSafe: readStored(STORAGE_KEYS.colorSafe) === 'on',
     dotPlace: DOT_PLACES.includes(dotPlace as DotPlace) ? (dotPlace as DotPlace) : 'icon-right',
-    minimal: readStored(MINIMAL_KEY) === 'on',
+    minimal: readStored(STORAGE_KEYS.minimal) === 'on',
     background: BACKGROUNDS.includes(background as Background) ? (background as Background) : 'koi',
   }
 }
@@ -111,43 +112,43 @@ export function startAppearance(): void {
 }
 
 export function setTheme(theme: ThemeSetting): void {
-  writeStored(THEME_KEY, theme === 'auto' ? null : theme)
+  writeStored(STORAGE_KEYS.theme, theme === 'auto' ? null : theme)
   store.set({ ...store.get(), theme })
   apply()
 }
 
 export function setAccent(accent: Accent): void {
-  writeStored(ACCENT_KEY, accent === 'green' ? null : accent)
+  writeStored(STORAGE_KEYS.accent, accent === 'green' ? null : accent)
   store.set({ ...store.get(), accent })
   apply()
 }
 
 export function setAppIcon(icon: AppIcon): void {
-  writeStored(ICON_KEY, icon === DEFAULT_APP_ICON ? null : icon)
+  writeStored(STORAGE_KEYS.icon, icon === DEFAULT_APP_ICON ? null : icon)
   store.set({ ...store.get(), icon })
   apply()
 }
 
 export function setColorSafe(colorSafe: boolean): void {
-  writeStored(COLOR_SAFE_KEY, colorSafe ? 'on' : null)
+  writeStored(STORAGE_KEYS.colorSafe, colorSafe ? 'on' : null)
   store.set({ ...store.get(), colorSafe })
   apply()
 }
 
 export function setDotPlace(dotPlace: DotPlace): void {
-  writeStored(DOT_PLACE_KEY, dotPlace === 'icon-right' ? null : dotPlace)
+  writeStored(STORAGE_KEYS.dotPlace, dotPlace === 'icon-right' ? null : dotPlace)
   store.set({ ...store.get(), dotPlace })
   apply()
 }
 
 export function setMinimal(minimal: boolean): void {
-  writeStored(MINIMAL_KEY, minimal ? 'on' : null)
+  writeStored(STORAGE_KEYS.minimal, minimal ? 'on' : null)
   store.set({ ...store.get(), minimal })
   apply()
 }
 
 export function setBackground(background: Background): void {
-  writeStored(BACKGROUND_KEY, background === 'koi' ? null : background)
+  writeStored(STORAGE_KEYS.background, background === 'koi' ? null : background)
   store.set({ ...store.get(), background })
   apply()
 }
