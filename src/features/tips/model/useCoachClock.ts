@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { HOUR_MS } from '../time'
+import { HOUR_MS } from '@/shared/lib/time'
 
 /**
  * Вкладки не размонтируются, а приложение бывает открыто днями: время, взятое один раз,

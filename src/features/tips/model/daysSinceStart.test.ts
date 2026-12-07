@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DAY_MS } from '../time'
+import { DAY_MS } from '@/shared/lib/time'
 import { daysSinceStart } from './daysSinceStart'
 
 describe('сколько дней человек с приложением', () => {
