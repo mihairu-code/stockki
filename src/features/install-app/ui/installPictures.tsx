@@ -8,13 +8,10 @@ import {
   SquarePlus,
   type LucideIcon,
 } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { useT, type MessageKey } from '@/shared/i18n'
-import { AppTile } from './AppTile'
-import { Lines } from './Lines'
-import { Mock } from './Mock'
-import { Target } from './Target'
 
-/* По одной схеме на шаг установки; общие детали — в соседних файлах. */
+/* По одной схеме на шаг установки; общие детали — в конце файла. */
 
 /** Safari на iPhone: меню «⋯» у адресной строки внизу и пункт «Поделиться» в нём. */
 export function SafariMenuPicture() {
@@ -246,5 +243,41 @@ export function MacFileMenuPicture() {
         <Lines widths={[45]} />
       </span>
     </Mock>
+  )
+}
+
+/** Картинка дублирует текст шага, поэтому скрыта от скринридера. */
+function Mock({ place, children }: { place: 'top' | 'bottom' | 'center'; children: ReactNode }) {
+  return (
+    <div className={`mock mock-${place}`} aria-hidden="true">
+      {children}
+    </div>
+  )
+}
+
+/** То, куда нужно нажать: обведено акцентным цветом и мягко пульсирует. */
+function Target({ children, round }: { children: ReactNode; round?: boolean }) {
+  return <span className={round ? 'mock-target round' : 'mock-target'}>{children}</span>
+}
+
+/** Серые полоски вместо пунктов, которые для шага не важны. */
+function Lines({ widths }: { widths: number[] }) {
+  return (
+    <>
+      {widths.map((width, index) => (
+        <span key={index} className="mock-row">
+          <i className="mock-dot" />
+          <i className="mock-line" style={{ width: `${width}%` }} />
+        </span>
+      ))}
+    </>
+  )
+}
+
+function AppTile({ size = 26 }: { size?: number }) {
+  return (
+    <span className="mock-app" style={{ width: size, height: size, fontSize: size * 0.58 }}>
+      🏠
+    </span>
   )
 }

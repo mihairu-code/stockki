@@ -12,7 +12,7 @@ import {
   MacFileMenuPicture,
   SafariMenuPicture,
   ShareSheetPicture,
-} from './pictures/installPictures'
+} from './installPictures'
 
 export interface InstallStep {
   text: MessageKey
