@@ -20,8 +20,8 @@
 
 ## Решение
 
-- Стили — файлом рядом со своим слоем: `shared/ui/styles/*.css`, `entities/*/ui/*.css`,
-  `widgets/*/ui/*.css`, `pages/*/ui/*.css`, каркас — в `app/layout`.
+- Стили — файлом рядом со своим слоем: `shared/ui/styles/*.css`, `entities/*/*.css`,
+  `features/*/*.css`, `pages/*/*.css`, каркас, шапка и вкладки — в `app/layout`.
 - `app/styles/index.css` подключает их по порядку слоёв: при равной специфичности
   побеждает правило более высокого слоя.
 - `tokens.css` — шкалы: отступы `--space-*` (шаг 2 px до 16, дальше 4), текст

@@ -29,7 +29,7 @@
 ## Решение
 
 Состояние точки выводится из двух существующих полей — `stockState(product)` в
-`entities/product/model/stockRules.ts`:
+`entities/stock/stockRules.ts`:
 
 | Состояние | Условие | Точка | Подпись на «Доме» |
 |---|---|---|---|

@@ -16,21 +16,21 @@ in the app opened from the Home Screen — see [iPhone notes](docs/en/ios-notes.
 
 ## Code
 
-- **Layers (FSD).** A layer imports only lower layers, slices of one layer don't know
-  each other, from outside a slice is reached through its `index.ts`.
+- **Layers (simpler FSD).** A layer imports only lower layers, modules of one layer
+  don't know each other, from outside a module is reached through its `index.ts`.
   `src/app/fsdBoundaries.test.ts` fails on a violation.
-- **One file — one component.** Hooks and functions go to `model/` or `lib/`.
-- **Imports from the root via `@/`** and through a slice's public API
-  (`@/entities/product`); inside a slice — relative.
+- **One file — one component.** Hooks and functions are separate files next to it.
+- **Imports from the root via `@/`** and through a module's public API
+  (`@/entities/stock`); inside a module — relative.
 - **Reuse, don't re-layout.** A form in a sheet is `FormSheet`; name with icon is
   `NameIconFields`; section choice is `SectionPicker`; a settings row is `SettingRow` /
   `SettingSelect` / `SettingToggle`; a draggable row is `SortableRow`; swipe to delete
   is `SwipeRow`. The same element should look the same everywhere.
 - **Sheets** are rendered only by `SheetHost`. A screen calls `openSheet({ type: … })`.
   A new sheet: a component in `features/…`, a variant in `SheetRequest`
-  (`shared/ui/sheet/sheetStore.ts`), a line in `app/sheets/SheetHost.tsx`.
+  (`shared/ui/sheet/sheetStore.ts`), a line in `app/layout/SheetHost.tsx`.
 - **Toast** — `notify('key', params)`; it's a function, not a hook.
-- **Mutations** live in `entities/*/api` together with the error toast and cache
+- **Mutations** live in `entities/*/*Api.ts` together with the error toast and cache
   refetch. A component only calls `mutate`. Home data is edited through
   `useHomeMutation` (optimistic, strictly in order).
 - **A new storage method** goes into `shared/api/backend.ts`, both implementations and
@@ -66,10 +66,11 @@ the neighbouring code in the same layer is written.
   where the number comes from.
 - **File names:** a component — `PascalCase.tsx` after the component; a hook — `useX.ts`;
   other modules — `camelCase.ts` by meaning; styles — `camelCase.css` next to them; a
-  test — `name.test.ts` next to the module. An entity's `api/` is one file,
-  `<entity>Api.ts`, with all its queries and mutations.
-- **Slice folders:** `ui/` components, `model/` rules and state hooks, `api/` queries and
-  mutations, `lib/` small helpers. `index.ts` exports only what's needed outside.
+  test — `name.test.ts` next to the module. An entity's queries and mutations are one
+  file, `<entity>Api.ts`.
+- **A module is a flat folder.** No `ui/`, `model/`, `api/`, `lib/`: the name says what a
+  file is. A subfolder only by topic and from five files up (`features/homes/menu/`).
+  `index.ts` exports only what's needed outside.
 - **State in markup — a `data-*` attribute**, not a class: `data-open`, `data-stock`.
   A modifier class only for a permanent look: `btn subtle`.
 - **Buttons:** every one has `type="button"`; an icon-only button has an `aria-label`

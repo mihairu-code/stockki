@@ -24,9 +24,9 @@ bugs still get fixed.
   so migrations only add ([decision 0004](docs/en/decisions/0004-safe-updates.md)).
 - **RLS and migrations under test.** Every migration and access policy runs on embedded
   Postgres (PGlite) as part of `npm test` — [supabase/tests](supabase/tests).
-- **FSD boundaries are a test.** [`fsdBoundaries.test.ts`](src/app/fsdBoundaries.test.ts)
-  fails if a layer imports upwards or a slice is reached past its `index.ts`
-  ([decision 0011](docs/en/decisions/0011-feature-sliced-design.md)).
+- **Layer boundaries are a test.** [`fsdBoundaries.test.ts`](src/app/fsdBoundaries.test.ts)
+  fails if a layer imports upwards or a module is reached past its `index.ts`
+  ([decision 0029](docs/en/decisions/0029-simpler-fsd-by-section.md)).
 - **No sign-up first, Google later.** A home exists from the first launch; signing in with
   Google moves the device's data into the account
   ([decision 0005](docs/en/decisions/0005-google-account-merge.md)).
@@ -112,14 +112,14 @@ loading. The rules are in [decision 0004](docs/en/decisions/0004-safe-updates.md
 
 ```
 src/
-  app/        startup, routes, providers (auth, merge, household gates), layout, SheetHost
-  pages/      home, shopping, settings, welcome, merge choice, "no homes yet"
-  widgets/    header, tab bar
-  features/   forms in sheets: product, shopping item, purchase, section, home, name,
-              join, invite; homes menu, home search, leaving a home, account actions,
-              install guide, feedback, getting started and tips
-  entities/   product, section, shopping item, shopping list, member, invite, home:
-              queries and mutations, rules, small UI
+  app/        startup, routes, providers (auth, merge, household gates), styles
+    layout/   layout, header, tabs, SheetHost
+  pages/      home, shopping, settings; start — welcome, "no homes yet", merge choice
+  features/   actions by section: homes (home sheets, name, invite, leaving; menu/ — the
+              homes menu), stock (product and section sheets, search), shopping
+              (purchase, manual item), tips, install, feedback, account
+  entities/   data by section: homes (home, member, invite), stock (product, section),
+              shopping (manual items, the list) — queries, mutations, rules
   shared/     api (storage contract, local and Supabase backends, cache), i18n,
               lib (small standalone modules), ui (shared elements, sheets)
 supabase/
@@ -128,10 +128,11 @@ supabase/
 tests/        vercel.json (headers, routing) and the static pages in public/
 ```
 
-Layers follow Feature-Sliced Design: a layer imports only the layers below it, slices of
-one layer don't know each other, from outside a slice is reached only through its
-`index.ts` ([decision 0011](docs/en/decisions/0011-feature-sliced-design.md)). A test
-checks it.
+Layers follow a simpler Feature-Sliced Design: a layer imports only the layers below it,
+modules of one layer don't know each other, from outside a module is reached only through
+its `index.ts`. Inside a module files are flat, with no `ui/`, `model/`, `api/` folders
+([decision 0029](docs/en/decisions/0029-simpler-fsd-by-section.md)). A test checks the
+boundaries.
 
 More in [docs/en](docs/en): the [product brief](docs/en/product-brief.md),
 [decisions](docs/en/decisions), a [dev diary](docs/en/diary.md) and

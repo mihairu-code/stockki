@@ -30,7 +30,7 @@ deficiencies, so there is no guessing.
 ## Decision
 
 The dot state is derived from the two existing fields — `stockState(product)` in
-`entities/product/model/stockRules.ts`:
+`entities/stock/stockRules.ts`:
 
 | State | Condition | Dot | Caption on Home |
 |---|---|---|---|
