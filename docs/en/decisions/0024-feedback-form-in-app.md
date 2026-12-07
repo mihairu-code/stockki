@@ -27,7 +27,7 @@ Option 3.
 
 - A "Feedback" group in the settings: "Report a problem" ("Something not working or
   found a bug — tell us here. Ideas are welcome too") and "Version 1.x.y".
-- `FeedbackSheet` (`features/send-feedback`): the kind is "Bug" (default) or "Idea", a
+- `FeedbackSheet` (`features/feedback`): the kind is "Bug" (default) or "Idea", a
   message up to 1000 characters, an optional "How to reach you" up to 100. The sheet
   closes only once the feedback got through: on an error the text stays.
 - **A snapshot, not a profile.** The feedback carries details as of sending: version,

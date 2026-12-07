@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { rememberHousehold } from '@/entities/household'
-import { MergeChoicePage } from '@/pages/merge-choice'
+import { rememberHousehold } from '@/entities/homes'
+import { MergeChoicePage } from '@/pages/start'
 import { backend, queryClient, type MergeKeep, type MergePreview, type User } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { clearMergeTicket, readMergeTicket } from '@/shared/lib/mergeTicket'

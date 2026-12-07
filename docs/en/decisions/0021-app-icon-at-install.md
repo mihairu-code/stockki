@@ -18,7 +18,7 @@ reinstalling without Google sign-in loses the home.
 
 The icon is chosen before installing, where it actually matters.
 
-- The icon tiles sit in the install card (`features/install-app`), captioned "Choose an
+- The icon tiles sit in the install card (`features/install`), captioned "Choose an
   icon first: it can’t be changed after installing". If the browser can't install apps,
   there are no tiles.
 - The card is the same in three places: the welcome screen, "Settings → App" and the sheet

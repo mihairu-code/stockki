@@ -32,7 +32,7 @@ Option three.
   which is deleting a home, not leaving it. The app doesn't show them the row.
 - The "Leave home" row is in the settings, in the Home group, with a confirmation: access
   goes away and the only way back is a new link. When the owner leaves, the confirmation
-  names the new owner; `nextOwner` in `entities/member` picks them by the same rule as the
+  names the new owner; `nextOwner` in `entities/homes` picks them by the same rule as the
   database.
 - After leaving, another home opens. If there is none, the app creates a new empty one,
   as on first launch. Toast: "You left “…”".

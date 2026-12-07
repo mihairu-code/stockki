@@ -1,0 +1,52 @@
+import { useMembers } from '@/entities/homes'
+import { useGoogleAvailable, useGoogleSignIn } from '@/features/account'
+import { useHomeData } from '@/shared/api'
+import { useT } from '@/shared/i18n'
+import { currentInstallTarget, isAppleBrowser } from '@/shared/lib/install/install'
+import { savedName } from '@/shared/lib/userName'
+import { useSession } from '@/shared/session'
+import { openSheet, SettingRow, SettingsGroup } from '@/shared/ui'
+import { DeleteAccountRow } from './DeleteAccountRow'
+
+export function AccountGroup() {
+  const t = useT()
+  const { user } = useSession()
+  const google = useGoogleAvailable()
+  const signIn = useGoogleSignIn()
+  const me = useMembers().data?.find((member) => member.user_id === user.id)
+  const { products } = useHomeData()
+  // Приложение с экрана «Домой» без аккаунта откроется с новым пустым домом; пока продуктов нет, терять нечего.
+  const target = currentInstallTarget()
+  const warnBeforeInstall = user.isAnonymous && google && isAppleBrowser(target) && products.length > 0
+
+  return (
+    <SettingsGroup label={t('settings.groupAccount')}>
+      {!user.isAnonymous && <SettingRow title={user.email} meta={t('settings.googleAccount')} />}
+      {warnBeforeInstall && (
+        <SettingRow
+          title={t(target?.method === 'ios' ? 'settings.beforeInstallSafari' : 'settings.beforeInstallBrowser')}
+          meta={t('settings.beforeInstallMeta')}
+        />
+      )}
+      {user.isAnonymous && google && (
+        <SettingRow
+          title={t('auth.google')}
+          meta={t('settings.googleMeta')}
+          disabled={signIn.isPending}
+          onClick={() => signIn.mutate()}
+        />
+      )}
+      <SettingRow
+        title={me?.display_name || t('settings.setName')}
+        meta={t('settings.nameMeta')}
+        onClick={() => openSheet({ type: 'my-name', current: me?.display_name ?? savedName() })}
+      />
+      <SettingRow
+        title={t('join.title')}
+        meta={t('settings.joinMeta')}
+        onClick={() => openSheet({ type: 'join' })}
+      />
+      <DeleteAccountRow />
+    </SettingsGroup>
+  )
+}

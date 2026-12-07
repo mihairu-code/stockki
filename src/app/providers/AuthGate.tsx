@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { readInviteToken } from '@/entities/invite'
-import { WelcomePage } from '@/pages/welcome'
+import { readInviteToken } from '@/entities/homes'
+import { WelcomePage } from '@/pages/start'
 import { backend, dropSnapshot, openSnapshot, queryClient, type User } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { notify } from '@/shared/lib/toast'

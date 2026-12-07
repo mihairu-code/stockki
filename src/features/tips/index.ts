@@ -1,2 +1,2 @@
-export { looksOneOff } from './model/tipRules'
-export { useHomeCoach, useShoppingCoach } from './model/useCoachWindows'
+export { looksOneOff } from './tipRules'
+export { useHomeCoach, useShoppingCoach } from './useCoachWindows'

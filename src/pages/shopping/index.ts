@@ -1,1 +1,1 @@
-export { ShoppingPage } from './ui/ShoppingPage'
+export { ShoppingPage } from './ShoppingPage'

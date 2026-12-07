@@ -1,6 +1,6 @@
 # 0011. Structure by Feature-Sliced Design
 
-**Status:** accepted · November 2026
+**Status:** replaced by [decision 0029](0029-simpler-fsd-by-section.md) · November 2026
 
 ## Context
 

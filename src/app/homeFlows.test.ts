@@ -1,10 +1,16 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { setLangSetting } from '@/shared/i18n'
-import { findProductNamed, groupProductsBySection, PURCHASED, withAvailability, withToBuy } from '@/entities/product'
-import { sortSections } from '@/entities/section'
-import { buildShoppingList, findShoppingEntryNamed, listOrderReplacing, shoppingEntryName } from '@/entities/shopping-list'
+import { buildShoppingList, findShoppingEntryNamed, listOrderReplacing, shoppingEntryName } from '@/entities/shopping'
+import {
+  findProductNamed,
+  groupProductsBySection,
+  PURCHASED,
+  sortSections,
+  withAvailability,
+  withToBuy,
+} from '@/entities/stock'
 import type { Backend, Product } from '@/shared/api'
 import { createLocalBackend } from '@/shared/api/localBackend'
+import { setLangSetting } from '@/shared/i18n'
 
 function memoryStore() {
   const map = new Map<string, string>()

@@ -76,7 +76,7 @@ The fifth option.
   `home-stock:feature-last`). There's no analytics.
 - A new element that needs explaining gets a `data-coach` mark. If the app can't be
   understood without it, it's a tour step; otherwise it's a tip. Either way it's an entry
-  in the window registry `features/tips/model/coachRegistry.ts` (kind `tour`, `feature`,
+  in the window registry `features/tips/coachRegistry.ts` (kind `tour`, `feature`,
   `offer` or `tip`).
 - Every new step makes the tour longer for everyone. Steps are added only when the basics
   are unclear without them.

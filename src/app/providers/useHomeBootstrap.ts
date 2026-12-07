@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { isLastHomeLeft } from '@/entities/household'
-import { clearInviteToken, onInviteLinkOpened, readInviteToken } from '@/entities/invite'
+import { clearInviteToken, isLastHomeLeft, onInviteLinkOpened, readInviteToken } from '@/entities/homes'
 import { backend, limitMessage, queryClient } from '@/shared/api'
 import { translate } from '@/shared/i18n'
 import { notify } from '@/shared/lib/toast'

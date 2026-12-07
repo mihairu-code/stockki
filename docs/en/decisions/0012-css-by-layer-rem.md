@@ -21,7 +21,7 @@ apart: 6, 7, 9 px side by side.
 ## Decision
 
 - Styles live in a file next to their layer: `shared/ui/styles/*.css`,
-  `entities/*/ui/*.css`, `widgets/*/ui/*.css`, `pages/*/ui/*.css`, the layout in
+  `entities/*/*.css`, `features/*/*.css`, `pages/*/*.css`, the layout, header and tabs in
   `app/layout`.
 - `app/styles/index.css` imports them in layer order: with equal specificity, the rule
   from the higher layer wins.
