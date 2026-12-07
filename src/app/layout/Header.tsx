@@ -1,11 +1,11 @@
 import { UserRound } from 'lucide-react'
 import { Link, useLocation } from 'react-router'
-import { HomeMenu } from '@/features/home-menu'
 import { useMembers } from '@/entities/member'
+import { HomeMenu } from '@/features/home-menu'
 import { backend } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { useSession } from '@/shared/session'
-import { memberInitials, titleKey } from '../lib/headerText'
+import { memberInitials, titleKey } from './headerText'
 
 /** На «Доме» заголовок — название дома; на других вкладках над заголовком «Дом · участники». */
 export function Header() {

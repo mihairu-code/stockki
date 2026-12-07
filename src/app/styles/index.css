@@ -28,8 +28,8 @@
 @import '../../features/install-app/ui/installApp.css';
 @import '../../features/leave-home/ui/leaveHome.css';
 @import '../../features/send-feedback/ui/feedbackSheet.css';
-@import '../../widgets/header/ui/header.css';
-@import '../../widgets/tab-bar/ui/tabBar.css';
+@import '../layout/header.css';
+@import '../layout/tabBar.css';
 @import '../../pages/home/ui/home.css';
 @import '../../pages/settings/ui/settings.css';
 @import '../../pages/welcome/ui/welcome.css';

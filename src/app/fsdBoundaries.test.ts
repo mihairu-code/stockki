@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest'
  * слой импортирует только слои ниже себя, слайсы одного слоя друг друга не знают,
  * а снаружи в слайс заходят только через его index.ts (публичный API).
  */
-const LAYERS = ['shared', 'entities', 'features', 'widgets', 'pages', 'app'] as const
+const LAYERS = ['shared', 'entities', 'features', 'pages', 'app'] as const
 type Layer = (typeof LAYERS)[number]
 
 const SRC = join(import.meta.dirname, '..')

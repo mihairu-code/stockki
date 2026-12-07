@@ -5,10 +5,10 @@ import { HomePage } from '@/pages/home'
 import { ShoppingPage } from '@/pages/shopping'
 import { useHouseholdId } from '@/shared/session'
 import { CoachHost } from '@/shared/ui'
-import { Header } from '@/widgets/header'
-import { TabBar } from '@/widgets/tab-bar'
 import { CrashBoundary } from '../providers/CrashBoundary'
-import { SheetHost } from '../sheets/SheetHost'
+import { Header } from './Header'
+import { SheetHost } from './SheetHost'
+import { TabBar } from './TabBar'
 import { useTabScrollMemory } from './useTabScrollMemory'
 
 /** Остаются в памяти, пока открыт другой экран: переключение мгновенное, прокрутка у каждой своя. */
