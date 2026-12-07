@@ -1,7 +1,7 @@
 import { DndContext, DragOverlay, useDraggable } from '@dnd-kit/core'
 import { Plus, Trash2 } from 'lucide-react'
 import { useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { HOMES_LIMIT, OWN_HOMES_LIMIT } from '@/entities/household'
+import { HOMES_LIMIT, OWN_HOMES_LIMIT } from '@/entities/homes'
 import type { Household } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { DROP_ANIMATION } from '@/shared/lib/drag/dragMotion'

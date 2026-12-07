@@ -1,4 +1,4 @@
-import { useMembers } from '@/entities/member'
+import { useMembers } from '@/entities/homes'
 import { useGoogleAvailable, useGoogleSignIn } from '@/features/account'
 import { useHomeData } from '@/shared/api'
 import { useT } from '@/shared/i18n'

@@ -1,14 +1,15 @@
 import { useState } from 'react'
+import { listOrderReplacing, useReplaceItemWithProduct, useShoppingList } from '@/entities/shopping'
 import {
   findProductNamed,
   groupProductsBySection,
+  type ProductEdit,
+  SectionPicker,
   useCreateProduct,
   useEditProduct,
+  useSortedSections,
   withToBuy,
-  type ProductEdit,
-} from '@/entities/product'
-import { SectionPicker, useSortedSections } from '@/entities/section'
-import { listOrderReplacing, useReplaceItemWithProduct, useShoppingList } from '@/entities/shopping-list'
+} from '@/entities/stock'
 import { useHomeData, type Product } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { findNamed } from '@/shared/lib/sameName'

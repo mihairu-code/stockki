@@ -1,6 +1,6 @@
 import { Plus } from 'lucide-react'
 import { useState } from 'react'
-import { useCreateSection } from '@/entities/section'
+import { useCreateSection } from '@/entities/stock'
 import { useT } from '@/shared/i18n'
 import { notify } from '@/shared/lib/toast'
 import { EmptyState, openSheet } from '@/shared/ui'

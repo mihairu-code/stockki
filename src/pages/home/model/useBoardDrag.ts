@@ -1,7 +1,6 @@
 import type { DragEndEvent, DragOverEvent, DragStartEvent } from '@dnd-kit/core'
 import { useMemo } from 'react'
-import { useReorderProducts } from '@/entities/product'
-import { useReorderSections } from '@/entities/section'
+import { useReorderProducts, useReorderSections } from '@/entities/stock'
 import type { Product, Section } from '@/shared/api'
 import { useDragDraft } from '@/shared/lib/drag/useDragDraft'
 import { notify } from '@/shared/lib/toast'

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useCreateSection, useRenameSection } from '@/entities/section'
+import { useCreateSection, useRenameSection } from '@/entities/stock'
 import { useHomeData, type Section } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { findNamed, sameName } from '@/shared/lib/sameName'

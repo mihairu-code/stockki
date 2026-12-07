@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router'
-import { useMembers } from '@/entities/member'
+import { useMembers } from '@/entities/homes'
 import { backend, type Product, type Section } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { useAppearance } from '@/shared/lib/appearance'

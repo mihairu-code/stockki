@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { useCreateHousehold } from '@/entities/household'
-import { useJoinByLink } from '@/entities/invite'
+import { useCreateHousehold, useJoinByLink } from '@/entities/homes'
 import { HOME_EMOJIS } from '@/features/household-form'
 import { useT } from '@/shared/i18n'
 import { useFieldError } from '@/shared/lib/useFieldError'

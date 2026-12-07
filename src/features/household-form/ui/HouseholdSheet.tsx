@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useCreateHousehold, useUpdateHousehold } from '@/entities/household'
+import { useCreateHousehold, useUpdateHousehold } from '@/entities/homes'
 import { useT } from '@/shared/i18n'
 import { firstName, savedName } from '@/shared/lib/userName'
 import { useSession } from '@/shared/session'

@@ -1,5 +1,5 @@
 import { arrayMove } from '@dnd-kit/sortable'
-import { groupProductsBySection } from '@/entities/product'
+import { groupProductsBySection } from '@/entities/stock'
 import type { Product, Section } from '@/shared/api'
 
 export type DragKind = 'product' | 'section'

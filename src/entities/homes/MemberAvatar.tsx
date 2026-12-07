@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Member } from '@/shared/api'
-import { memberInitial } from '../lib/memberText'
+import { memberInitial } from './memberText'
 
 /** Фото из Google, а без него или если оно не загрузилось — первая буква имени. */
 export function MemberAvatar({ member }: { member: Member }) {

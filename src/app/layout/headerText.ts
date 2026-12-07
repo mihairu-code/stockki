@@ -1,4 +1,4 @@
-import { memberInitial } from '@/entities/member'
+import { memberInitial } from '@/entities/homes'
 import type { Member } from '@/shared/api'
 import type { MessageKey } from '@/shared/i18n'
 

@@ -1,6 +1,6 @@
 import type { HomeData, Product, Section, ShoppingItem } from '@/shared/api'
-import { compareTimes } from '@/shared/lib/time'
 import { normalizeName, sameName } from '@/shared/lib/sameName'
+import { compareTimes } from '@/shared/lib/time'
 
 interface ShoppingEntryBase {
   id: string

@@ -1,4 +1,4 @@
-import { useShoppingList } from '@/entities/shopping-list'
+import { useShoppingList } from '@/entities/shopping'
 import { useShoppingCoach } from '@/features/tips'
 import { useHomeData } from '@/shared/api'
 import { useT } from '@/shared/i18n'

@@ -1,6 +1,6 @@
 import type { Product } from '@/shared/api'
-import { compareTimes } from '@/shared/lib/time'
 import { findNamed } from '@/shared/lib/sameName'
+import { compareTimes } from '@/shared/lib/time'
 
 /** Переставленные — по своим местам, остальные — после них, по времени добавления. */
 const byPlace = (a: Product, b: Product) =>

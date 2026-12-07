@@ -1,5 +1,4 @@
-import { useDeleteHousehold } from '@/entities/household'
-import { useMembers } from '@/entities/member'
+import { useDeleteHousehold, useMembers } from '@/entities/homes'
 import { useHomeData } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { useSession } from '@/shared/session'

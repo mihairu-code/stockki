@@ -7,7 +7,7 @@ import {
   preferredHousehold,
   rememberHousehold,
   useLastHomeLeft,
-} from '@/entities/household'
+} from '@/entities/homes'
 import { NoHomesPage } from '@/pages/no-homes'
 import { membershipsQuery, prefetchHome, type User } from '@/shared/api'
 import { useT } from '@/shared/i18n'
@@ -18,8 +18,8 @@ import { Notice, StatusNote } from '@/shared/ui'
 import { removedHome, type ShownHome } from './removedHome'
 import { useHomeBootstrap } from './useHomeBootstrap'
 import { useProfileSync } from './useProfileSync'
-import { useVisitMark } from './useVisitMark'
 import { useRealtimeSync } from './useRealtimeSync'
+import { useVisitMark } from './useVisitMark'
 
 /** Текущий дом и свежесть данных через Realtime. */
 export function HouseholdGate({ user, children }: { user: User; children: ReactNode }) {

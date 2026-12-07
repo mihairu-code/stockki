@@ -1,5 +1,4 @@
-import { leaveHomeText, useLeaveHousehold } from '@/entities/household'
-import { useMembers } from '@/entities/member'
+import { leaveHomeText, useLeaveHousehold, useMembers } from '@/entities/homes'
 import { useT } from '@/shared/i18n'
 import { useSession } from '@/shared/session'
 import { openSheet, SettingRow } from '@/shared/ui'

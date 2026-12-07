@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { leaveHomeText, useLeaveHousehold } from '@/entities/household'
-import { MemberAvatar, memberLabel, nextOwner, useMembers } from '@/entities/member'
+import { leaveHomeText, MemberAvatar, memberLabel, nextOwner, useLeaveHousehold, useMembers } from '@/entities/homes'
 import type { Household } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { useSession } from '@/shared/session'

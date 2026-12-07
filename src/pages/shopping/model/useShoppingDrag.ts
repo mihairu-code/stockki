@@ -1,9 +1,9 @@
 import type { DragEndEvent, DragStartEvent } from '@dnd-kit/core'
 import { arrayMove } from '@dnd-kit/sortable'
 import { useMemo } from 'react'
-import { useReorderShopping, type ShoppingEntry } from '@/entities/shopping-list'
-import { useDragDraft } from '@/shared/lib/drag/useDragDraft'
+import { useReorderShopping, type ShoppingEntry } from '@/entities/shopping'
 import { noteShoppingReordered } from '@/shared/lib/coach/tips'
+import { useDragDraft } from '@/shared/lib/drag/useDragDraft'
 
 export function useShoppingDrag(entries: ShoppingEntry[]) {
   const saved = useMemo(() => entries.map((entry) => entry.id), [entries])

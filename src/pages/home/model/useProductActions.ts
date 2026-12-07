@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { useDeleteProduct, useSetProductState, withAvailability, withToBuy } from '@/entities/product'
+import { useDeleteProduct, useSetProductState, withAvailability, withToBuy } from '@/entities/stock'
 import { looksOneOff } from '@/features/tips'
 import { removeWithUndo, type Product } from '@/shared/api'
 import { useAppearance } from '@/shared/lib/appearance'

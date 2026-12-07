@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useJoinByLink } from '@/entities/invite'
+import { useJoinByLink } from '@/entities/homes'
 import { useT } from '@/shared/i18n'
 import { useFieldError } from '@/shared/lib/useFieldError'
 import { closeSheet, FormSheet, TextField } from '@/shared/ui'

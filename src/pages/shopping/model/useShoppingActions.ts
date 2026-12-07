@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
-import { DROPPED_FROM_LIST, PURCHASED, useSetProductState } from '@/entities/product'
-import { useDeleteShoppingItem } from '@/entities/shopping-item'
+import { useDeleteShoppingItem } from '@/entities/shopping'
+import { DROPPED_FROM_LIST, PURCHASED, useSetProductState } from '@/entities/stock'
 import { removeWithUndo, type Product, type ShoppingItem } from '@/shared/api'
 import { noteBought } from '@/shared/lib/coach/tips'
 import { openSheet } from '@/shared/ui'

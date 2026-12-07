@@ -4,7 +4,7 @@ import { useT } from '@/shared/i18n'
 import { notify } from '@/shared/lib/toast'
 import { savedName } from '@/shared/lib/userName'
 import { useHouseholdId, useSelectHousehold } from '@/shared/session'
-import { parseInviteToken } from '../lib/inviteToken'
+import { parseInviteToken } from './inviteToken'
 
 export function useInvites() {
   return useQuery(invitesQuery(useHouseholdId()))

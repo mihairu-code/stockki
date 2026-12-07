@@ -1,6 +1,13 @@
 import { X } from 'lucide-react'
-import { useInvites, useRevokeInvite } from '@/entities/invite'
-import { MemberAvatar, memberIdentity, memberLabel, useMembers, useRemoveMember } from '@/entities/member'
+import {
+  MemberAvatar,
+  memberIdentity,
+  memberLabel,
+  useInvites,
+  useMembers,
+  useRemoveMember,
+  useRevokeInvite,
+} from '@/entities/homes'
 import { useNewInviteLink } from '@/features/invite-member'
 import type { Member } from '@/shared/api'
 import { useLang, useT } from '@/shared/i18n'

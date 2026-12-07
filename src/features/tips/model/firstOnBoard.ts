@@ -1,4 +1,4 @@
-import { groupProductsBySection } from '@/entities/product'
+import { groupProductsBySection } from '@/entities/stock'
 import type { Product, Section } from '@/shared/api'
 
 /** Сначала в развёрнутых разделах (продукт у верха экрана), затем в свёрнутых — окно развернёт раздел. */

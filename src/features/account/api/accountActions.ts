@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { clearLastHomeLeft } from '@/entities/household'
+import { clearLastHomeLeft } from '@/entities/homes'
 import { backend, qk, useAction } from '@/shared/api'
 import { saveMergeTicket } from '@/shared/lib/mergeTicket'
 import { forgetPersonOnDevice } from '@/shared/lib/personOnDevice'

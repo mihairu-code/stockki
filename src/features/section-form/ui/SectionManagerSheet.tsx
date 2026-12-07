@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useDeleteSection } from '@/entities/section'
+import { useDeleteSection } from '@/entities/stock'
 import { useHomeData, type Section } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { rich } from '@/shared/i18n/rich'

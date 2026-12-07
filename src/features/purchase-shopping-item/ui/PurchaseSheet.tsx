@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { SectionPicker, useSortedSections } from '@/entities/section'
-import { useDeleteShoppingItem, usePurchaseShoppingItem } from '@/entities/shopping-item'
+import { useDeleteShoppingItem, usePurchaseShoppingItem } from '@/entities/shopping'
+import { SectionPicker, useSortedSections } from '@/entities/stock'
 import type { ShoppingItem } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { notify } from '@/shared/lib/toast'

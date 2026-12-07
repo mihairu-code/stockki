@@ -1,5 +1,5 @@
-import type { StockState } from '../model/stockRules'
 import { ProductStockIcon } from './ProductStockIcon'
+import type { StockState } from './stockRules'
 
 /* Как продукт проходит путь: есть, положили в покупки, закончился. */
 const SAMPLE_STATES: StockState[] = ['in', 'low', 'out']

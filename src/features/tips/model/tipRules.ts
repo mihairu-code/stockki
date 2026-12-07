@@ -1,4 +1,4 @@
-import { stockState } from '@/entities/product'
+import { stockState } from '@/entities/stock'
 import type { Product, Section } from '@/shared/api'
 import { DAY_MS } from '@/shared/lib/time'
 

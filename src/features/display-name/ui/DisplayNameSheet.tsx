@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useSetDisplayName } from '@/entities/member'
+import { useSetDisplayName } from '@/entities/homes'
 import { useT } from '@/shared/i18n'
 import { saveName } from '@/shared/lib/userName'
 import { closeSheet, FormSheet, TextField } from '@/shared/ui'

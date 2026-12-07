@@ -1,6 +1,6 @@
 import { ArrowRight, Link2, X } from 'lucide-react'
 import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
-import { useJoinByLink } from '@/entities/invite'
+import { useJoinByLink } from '@/entities/homes'
 import { useT } from '@/shared/i18n'
 import { longestFittingText } from '../lib/longestFittingText'
 

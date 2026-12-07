@@ -1,6 +1,6 @@
 import { Check } from 'lucide-react'
 import type { ReactNode } from 'react'
-import type { StockState } from '@/entities/product'
+import type { StockState } from '@/entities/stock'
 import { useT } from '@/shared/i18n'
 import { ListRow } from '@/shared/ui'
 

@@ -1,6 +1,6 @@
 import { UserRound } from 'lucide-react'
 import { Link, useLocation } from 'react-router'
-import { useMembers } from '@/entities/member'
+import { useMembers } from '@/entities/homes'
 import { HomeMenu } from '@/features/home-menu'
 import { backend } from '@/shared/api'
 import { useT } from '@/shared/i18n'

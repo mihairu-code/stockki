@@ -1,4 +1,4 @@
-import { leaveHomeText, useDeleteHousehold, useLeaveHousehold } from '@/entities/household'
+import { leaveHomeText, useDeleteHousehold, useLeaveHousehold } from '@/entities/homes'
 import { membersQuery, queryClient } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { notify } from '@/shared/lib/toast'

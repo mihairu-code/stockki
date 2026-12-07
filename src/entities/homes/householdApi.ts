@@ -2,9 +2,9 @@ import { useMutation } from '@tanstack/react-query'
 import { backend, qk, queryClient, useAction, type Household, type HouseholdPatch, type Membership } from '@/shared/api'
 import { notify } from '@/shared/lib/toast'
 import { useHouseholdId, useSelectHousehold, useSession } from '@/shared/session'
-import { clearLastHomeLeft, markLastHomeLeft } from '../lib/lastHomeLeft'
-import { markLeftHousehold, unmarkLeftHousehold } from '../lib/leftHouseholds'
-import { placeMemberships } from '../lib/placeMemberships'
+import { clearLastHomeLeft, markLastHomeLeft } from './lastHomeLeft'
+import { markLeftHousehold, unmarkLeftHousehold } from './leftHouseholds'
+import { placeMemberships } from './placeMemberships'
 
 export function useUpdateHousehold() {
   const householdId = useHouseholdId()

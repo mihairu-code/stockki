@@ -1,4 +1,4 @@
-import { inviteLink, useCreateInvite } from '@/entities/invite'
+import { inviteLink, useCreateInvite } from '@/entities/homes'
 import { openSheet } from '@/shared/ui'
 
 export function useNewInviteLink() {

@@ -1,6 +1,10 @@
-import { findProductNamed, useSetProductState, withToBuy } from '@/entities/product'
-import { useCreateShoppingItem, useEditShoppingItem } from '@/entities/shopping-item'
-import { findShoppingEntryNamed, useShoppingList } from '@/entities/shopping-list'
+import {
+  findShoppingEntryNamed,
+  useCreateShoppingItem,
+  useEditShoppingItem,
+  useShoppingList,
+} from '@/entities/shopping'
+import { findProductNamed, useSetProductState, withToBuy } from '@/entities/stock'
 import { useHomeData, type ShoppingItem } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { sameName } from '@/shared/lib/sameName'
