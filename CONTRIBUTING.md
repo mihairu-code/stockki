@@ -89,6 +89,8 @@ For a while the old version keeps running on phones against the same database.
 - **Migrations only add.** Don't drop or rename tables, columns, functions; don't change
   the parameters of existing RPCs — add a new function.
 - **Migration first, deploy second.** The app asks for the new columns.
+- **After a migration, regenerate the schema types** in `src/shared/api/database.types.ts`
+  (the command is at the top of the file): a renamed column then fails the build.
 - **Don't rename the `home-stock:*` keys** in `localStorage` (session, home, name,
   language, theme, accent, hints).
 - **No `React.lazy` and no dynamic `import()`** — see
