@@ -1,5 +1,5 @@
-import { readStored, writeStored } from '../storage'
-import { DAY_MS } from '../time'
+import { readStored, writeStored } from '@/shared/lib/storage'
+import { DAY_MS } from '@/shared/lib/time'
 
 /** Точка отсчёта без аккаунта. */
 const FIRST_SEEN_KEY = 'home-stock:first-seen'

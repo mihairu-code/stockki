@@ -1,5 +1,5 @@
 import { useEffectEvent, useLayoutEffect, useState, type RefObject } from 'react'
-import { COACH_SPACING, placeCoach, type CoachPlacement } from '@/shared/lib/coach/placeCoach'
+import { COACH_SPACING, placeCoach, type CoachPlacement } from './placeCoach'
 
 export interface CoachLayout extends CoachPlacement {
   /** Скругление выреза: как у элемента, у круглых и «таблеток» — полное. */

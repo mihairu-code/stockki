@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { offerCoach, withdrawCoach, type CoachRequest } from './coach'
+import { offerCoach, withdrawCoach, type CoachRequest } from '@/shared/lib/coach/coach'
 
 /**
  * Окна из списка предлагаются, пропавшие — снимаются; когда показать, решает CoachHost.

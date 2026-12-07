@@ -6,15 +6,15 @@ import { useT } from '@/shared/i18n'
 import { useAppearance } from '@/shared/lib/appearance'
 import { useTipEvents, useTipsEnabled } from '@/shared/lib/coach/tips'
 import { completeTourStep, useTourStep } from '@/shared/lib/coach/tour'
-import { useCoachOffers } from '@/shared/lib/coach/useCoachOffers'
-import { daysSinceStart } from '@/shared/lib/coach/daysSinceStart'
-import { useCoachClock } from '@/shared/lib/coach/useCoachClock'
 import { rowActionsOnHover } from '@/shared/lib/device'
 import { currentInstallTarget, isAppleBrowser } from '@/shared/lib/install/install'
 import { useSession } from '@/shared/session'
 import { dueCoachRequests, HOME_WINDOWS, SHOPPING_WINDOWS } from './coachRegistry'
+import { daysSinceStart } from './daysSinceStart'
 import { firstOnBoard } from './firstOnBoard'
 import { crowdedSection, staleProduct } from './tipRules'
+import { useCoachClock } from './useCoachClock'
+import { useCoachOffers } from './useCoachOffers'
 
 function useCoachBase() {
   const now = useCoachClock()
