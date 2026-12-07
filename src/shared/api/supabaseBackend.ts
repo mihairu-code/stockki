@@ -1,10 +1,9 @@
 import { createClient, type PostgrestError, type User as AuthUser } from '@supabase/supabase-js'
 import type { Backend, DataChange, HomeTable } from './backend'
 import { BackendError } from './backendError'
+import type { Database, Tables } from './database.types'
 import {
   NEW_PRODUCT_KIND,
-  type Household,
-  type Invite,
   type Member,
   type Membership,
   type MergePreview,
@@ -44,6 +43,13 @@ function throwIfFailed(result: { error: { message: string; code?: string; hint?:
   if (result.error) throw backendError(result.error)
 }
 
+/* В базе роль и тип продукта — text с CHECK, поэтому схема даёт string. */
+const toRole = (role: string): Role => (role === 'owner' ? 'owner' : 'member')
+
+function toProduct(row: Tables<'products'>): Product {
+  return { ...row, kind: row.kind === 'one_off' ? 'one_off' : 'staple' }
+}
+
 function toUser(user: AuthUser): User {
   const meta = user.user_metadata as
     | { full_name?: string; name?: string; avatar_url?: string; picture?: string }
@@ -61,7 +67,7 @@ function toUser(user: AuthUser): User {
 /** Доступ ограничивают политики RLS (supabase/migrations); клиент знает только публичный ключ. */
 export function createSupabaseBackend(url: string, publicKey: string): Backend {
   // PKCE: после возврата от Google в адресе только одноразовый код, а не токены.
-  const supabase = createClient(url, publicKey, { auth: { flowType: 'pkce' } })
+  const supabase = createClient<Database>(url, publicKey, { auth: { flowType: 'pkce' } })
 
   // Одновременные вызовы (двойной эффект StrictMode) не должны создать двух анонимных пользователей.
   let pendingAnonymous: Promise<User> | null = null
@@ -130,11 +136,12 @@ export function createSupabaseBackend(url: string, publicKey: string): Backend {
       throwIfFailed(await supabase.auth.signOut({ scope: 'local' }))
     },
 
-    createMergeTicket: async () => dataOrThrow(await supabase.rpc('create_merge_ticket')) as string,
+    createMergeTicket: async () => dataOrThrow(await supabase.rpc('create_merge_ticket')),
     previewMerge: async (ticket) =>
-      dataOrThrow(await supabase.rpc('preview_merge', { p_token: ticket })) as MergePreview,
+      // jsonb: форму ответа схема не описывает (миграция 0004).
+      dataOrThrow(await supabase.rpc('preview_merge', { p_token: ticket })) as unknown as MergePreview,
     completeMerge: async (ticket, keep) =>
-      dataOrThrow(await supabase.rpc('complete_merge', { p_token: ticket, p_keep: keep })) as string | null,
+      dataOrThrow(await supabase.rpc('complete_merge', { p_token: ticket, ...(keep ? { p_keep: keep } : {}) })),
     syncProfile: async (device, displayName) => {
       throwIfFailed(await supabase.rpc('sync_profile', { p_device: device, p_display_name: displayName }))
     },
@@ -153,9 +160,9 @@ export function createSupabaseBackend(url: string, publicKey: string): Backend {
           .eq('user_id', userId)
           .order('sort_order', { nullsFirst: false })
           .order('created_at'),
-      ) as unknown as { role: Role; household: Household | null }[]
+      )
       return rows.flatMap((row): Membership[] =>
-        row.household ? [{ household: row.household, role: row.role }] : [],
+        row.household ? [{ household: row.household, role: toRole(row.role) }] : [],
       )
     },
     reorderHouseholds: async (householdIds) => {
@@ -164,7 +171,7 @@ export function createSupabaseBackend(url: string, publicKey: string): Backend {
     createHousehold: async (name, displayName) =>
       dataOrThrow(
         await supabase.rpc('create_household', { p_name: name, p_display_name: displayName }),
-      ) as string,
+      ),
     updateHousehold: async (householdId, patch) => {
       throwIfFailed(await supabase.from('households').update(patch).eq('id', householdId))
     },
@@ -177,7 +184,7 @@ export function createSupabaseBackend(url: string, publicKey: string): Backend {
           .select('household_id, user_id, role, display_name, device, avatar_url, created_at')
           .eq('household_id', householdId)
           .order('created_at'),
-      ) as Member[],
+      ).map((row): Member => ({ ...row, role: toRole(row.role) })),
     setDisplayName: async (householdId, displayName) => {
       throwIfFailed(
         await supabase
@@ -214,7 +221,8 @@ export function createSupabaseBackend(url: string, publicKey: string): Backend {
       const result = await supabase.rpc('send_feedback', {
         p_kind: kind,
         p_message: message,
-        p_contact: contact,
+        // Пустой контакт база записывает как null (миграция 0014).
+        p_contact: contact ?? '',
         p_context: context,
       })
       // FB429 — лимит отзывов на сутки (миграция 0014).
@@ -232,29 +240,29 @@ export function createSupabaseBackend(url: string, publicKey: string): Backend {
           .eq('household_id', householdId)
           .gt('expires_at', new Date().toISOString())
           .order('created_at'),
-      ) as Invite[],
+      ),
     createInvite: async (householdId) =>
-      dataOrThrow(await supabase.rpc('create_invite', { p_household_id: householdId })) as string,
+      dataOrThrow(await supabase.rpc('create_invite', { p_household_id: householdId })),
     deleteInvite: async (inviteId) => {
       throwIfFailed(await supabase.from('household_invites').delete().eq('id', inviteId))
     },
     joinHousehold: async (token, displayName) =>
       dataOrThrow(
         await supabase.rpc('join_household', { p_token: token, p_display_name: displayName }),
-      ) as string,
+      ),
 
     listSections: async (householdId) =>
       dataOrThrow(
         await supabase.from('sections').select('*').eq('household_id', householdId),
-      ) as Section[],
+      ),
     listProducts: async (householdId) =>
       dataOrThrow(
         await supabase.from('products').select('*').eq('household_id', householdId),
-      ) as Product[],
+      ).map(toProduct),
     listShoppingItems: async (householdId) =>
       dataOrThrow(
         await supabase.from('shopping_items').select('*').eq('household_id', householdId),
-      ) as ShoppingItem[],
+      ),
 
     createSection: async (householdId, input) =>
       dataOrThrow(
@@ -263,7 +271,7 @@ export function createSupabaseBackend(url: string, publicKey: string): Backend {
           .insert({ household_id: householdId, ...input })
           .select()
           .single(),
-      ) as Section,
+      ),
     updateSection: async (sectionId, patch) => {
       throwIfFailed(await supabase.from('sections').update(patch).eq('id', sectionId))
     },
@@ -275,13 +283,15 @@ export function createSupabaseBackend(url: string, publicKey: string): Backend {
     },
 
     createProduct: async (householdId, input) =>
-      dataOrThrow(
-        await supabase
-          .from('products')
-          .insert({ household_id: householdId, kind: NEW_PRODUCT_KIND, ...input })
-          .select()
-          .single(),
-      ) as Product,
+      toProduct(
+        dataOrThrow(
+          await supabase
+            .from('products')
+            .insert({ household_id: householdId, kind: NEW_PRODUCT_KIND, ...input })
+            .select()
+            .single(),
+        ),
+      ),
     setProductState: async (productId, state) => {
       throwIfFailed(
         await supabase
@@ -314,7 +324,7 @@ export function createSupabaseBackend(url: string, publicKey: string): Backend {
           .insert({ household_id: householdId, ...input })
           .select()
           .single(),
-      ) as ShoppingItem,
+      ),
     updateShoppingItem: async (itemId, patch) => {
       throwIfFailed(
         await supabase.from('shopping_items').update({ name: patch.name, icon: patch.icon }).eq('id', itemId),

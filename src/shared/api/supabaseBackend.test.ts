@@ -110,7 +110,7 @@ describe('отзыв', () => {
     expect(called).toEqual([
       {
         fn: 'send_feedback',
-        args: { p_kind: 'bug', p_message: 'Не сохраняется', p_contact: null, p_context: { version: '1.5.0' } },
+        args: { p_kind: 'bug', p_message: 'Не сохраняется', p_contact: '', p_context: { version: '1.5.0' } },
       },
     ])
   })
