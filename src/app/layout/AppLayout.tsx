@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
-import { closeHomeSearch, homeScrollToRemember } from '@/features/home-search'
+import { closeHomeSearch, homeScrollToRemember } from '@/features/stock'
 import { HomePage } from '@/pages/home'
 import { ShoppingPage } from '@/pages/shopping'
 import { useHouseholdId } from '@/shared/session'

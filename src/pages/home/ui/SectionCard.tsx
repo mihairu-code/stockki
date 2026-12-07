@@ -2,7 +2,7 @@ import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-
 import { CSS } from '@dnd-kit/utilities'
 import { ChevronDown, Pencil } from 'lucide-react'
 import { memo, useMemo } from 'react'
-import type { NameMatch } from '@/features/home-search'
+import type { NameMatch } from '@/features/stock'
 import type { Product, Section } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { SORT_TRANSITION } from '@/shared/lib/drag/dragMotion'

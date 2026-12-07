@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { rememberInviteToken } from '@/entities/homes'
-import { InstallCard } from '@/features/install-app'
+import { InstallCard } from '@/features/install'
 import { backend } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { currentInstallTarget } from '@/shared/lib/install/install'

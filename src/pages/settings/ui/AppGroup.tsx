@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { StockDotSamples } from '@/entities/stock'
-import { InstallCard } from '@/features/install-app'
+import { InstallCard } from '@/features/install'
 import { LANG_NAMES, LANGS, setLangSetting, useLang, useT, type LangSetting, type MessageKey } from '@/shared/i18n'
 import {
   ACCENTS,

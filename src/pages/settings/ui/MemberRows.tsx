@@ -8,7 +8,7 @@ import {
   useRemoveMember,
   useRevokeInvite,
 } from '@/entities/homes'
-import { useNewInviteLink } from '@/features/invite-member'
+import { useNewInviteLink } from '@/features/homes'
 import type { Member } from '@/shared/api'
 import { useLang, useT } from '@/shared/i18n'
 import { useSession } from '@/shared/session'

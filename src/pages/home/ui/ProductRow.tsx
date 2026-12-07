@@ -1,7 +1,7 @@
 import { Minus, Plus } from 'lucide-react'
 import { memo } from 'react'
 import { ProductStockIcon, stockState, type StockState } from '@/entities/stock'
-import type { NameMatch } from '@/features/home-search'
+import type { NameMatch } from '@/features/stock'
 import { isPendingProduct, type Product } from '@/shared/api'
 import { useT, type MessageKey } from '@/shared/i18n'
 import { ListRow } from '@/shared/ui'

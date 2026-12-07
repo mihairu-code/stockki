@@ -2,7 +2,7 @@ import { House, Settings, ShoppingCart } from 'lucide-react'
 import { useEffect, type MouseEvent } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import { useShoppingList } from '@/entities/shopping'
-import { closeHomeSearch, HomeSearch, SEARCH_MIN_PRODUCTS, useHomeSearch } from '@/features/home-search'
+import { closeHomeSearch, HomeSearch, SEARCH_MIN_PRODUCTS, useHomeSearch } from '@/features/stock'
 import { useHomeData } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 
