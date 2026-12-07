@@ -1,11 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
-  BACKLOG_GAP_MS,
-  FEATURE_GAP_MS,
+  GAP_MS,
   parseSeen,
   parseSnoozed,
   pickCoach,
-  TIP_GAP_MS,
   type CoachCandidate,
   type CoachMemory,
   type CoachRequest,
@@ -43,11 +41,11 @@ describe('очередь окон подсказок', () => {
     const next = [candidate('feature-drag-sections', 12, 0, 'feature')]
     const after = (ms: number) =>
       pickCoach(next, memory({ lastClosedAt: shownAt, lastFeatureAt: shownAt }), shownAt + ms).candidate?.request.id
-    expect(after(BACKLOG_GAP_MS)).toBeUndefined()
+    expect(after(GAP_MS.backlog)).toBeUndefined()
     expect(pickCoach(next, memory({ lastClosedAt: shownAt, lastFeatureAt: shownAt }), shownAt).retryAt).toBe(
-      shownAt + FEATURE_GAP_MS,
+      shownAt + GAP_MS.feature,
     )
-    expect(after(FEATURE_GAP_MS)).toBe('feature-drag-sections')
+    expect(after(GAP_MS.feature)).toBe('feature-drag-sections')
   })
 
   it('пауза советов по функциям не держит ни предложения, ни советы по привычкам', () => {
@@ -77,9 +75,9 @@ describe('очередь окон подсказок', () => {
     const backlog = [candidate('drag', 6, 500)]
     expect(pickCoach(backlog, memory({ lastClosedAt: closedAt }), closedAt + 10)).toEqual({
       candidate: null,
-      retryAt: closedAt + BACKLOG_GAP_MS,
+      retryAt: closedAt + GAP_MS.backlog,
     })
-    expect(pickCoach(backlog, memory({ lastClosedAt: closedAt }), closedAt + BACKLOG_GAP_MS).candidate?.request.id).toBe(
+    expect(pickCoach(backlog, memory({ lastClosedAt: closedAt }), closedAt + GAP_MS.backlog).candidate?.request.id).toBe(
       'drag',
     )
   })
@@ -107,8 +105,8 @@ describe('очередь советов', () => {
     expect(soon.candidate?.request.id).toBe('search')
 
     const onlyTip = pickCoach([list[0]], memory({ lastTipAt: tipAt, lastClosedAt: tipAt }), tipAt + 5)
-    expect(onlyTip).toEqual({ candidate: null, retryAt: tipAt + TIP_GAP_MS })
-    expect(pickCoach([list[0]], memory({ lastTipAt: tipAt }), tipAt + TIP_GAP_MS).candidate?.request.id).toBe(
+    expect(onlyTip).toEqual({ candidate: null, retryAt: tipAt + GAP_MS.tip })
+    expect(pickCoach([list[0]], memory({ lastTipAt: tipAt }), tipAt + GAP_MS.tip).candidate?.request.id).toBe(
       'tip-minimal',
     )
   })
@@ -132,9 +130,9 @@ describe('советы по функциям', () => {
     const feature = candidate('feature-drag', 11, closedAt + 1, 'feature')
     expect(pickCoach([feature], memory({ lastClosedAt: closedAt }), closedAt + 2)).toEqual({
       candidate: null,
-      retryAt: closedAt + BACKLOG_GAP_MS,
+      retryAt: closedAt + GAP_MS.backlog,
     })
-    expect(pickCoach([feature], memory({ lastClosedAt: closedAt }), closedAt + BACKLOG_GAP_MS).candidate?.request.id).toBe(
+    expect(pickCoach([feature], memory({ lastClosedAt: closedAt }), closedAt + GAP_MS.backlog).candidate?.request.id).toBe(
       'feature-drag',
     )
   })
@@ -151,7 +149,7 @@ describe('предложения', () => {
   it('с накопившимся поводом ждут минуту, как и подсказка', () => {
     const closedAt = 1_000
     const invite = candidate('invite', 10, closedAt - 1, 'offer')
-    expect(pickCoach([invite], memory({ lastClosedAt: closedAt }), closedAt + 2).retryAt).toBe(closedAt + BACKLOG_GAP_MS)
+    expect(pickCoach([invite], memory({ lastClosedAt: closedAt }), closedAt + 2).retryAt).toBe(closedAt + GAP_MS.backlog)
   })
 })
 

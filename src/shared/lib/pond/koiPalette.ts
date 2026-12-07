@@ -1,32 +1,17 @@
-import {
-  KOI_BLACK,
-  KOI_CODES,
-  KOI_EYE,
-  KOI_EYE_SHINE,
-  KOI_FIN_BASE,
-  KOI_FIN_GOLD,
-  KOI_FIN_WHITE,
-  KOI_GOLD,
-  KOI_RED,
-  KOI_RIPPLE,
-  KOI_SHADOW,
-  KOI_WHITE,
-  type KoiPalette,
-  type Rgba,
-} from './koiPond'
+import { KOI_CELL, KOI_CODES, type KoiPalette, type Rgba } from './koiPond'
 
 const COLOR_TOKENS: Record<number, string> = {
-  [KOI_WHITE]: '--koi-white',
-  [KOI_RED]: '--koi-red',
-  [KOI_BLACK]: '--koi-black',
-  [KOI_GOLD]: '--koi-gold',
-  [KOI_FIN_WHITE]: '--koi-fin-white',
-  [KOI_FIN_GOLD]: '--koi-fin-gold',
-  [KOI_FIN_BASE]: '--koi-fin-base',
-  [KOI_EYE]: '--koi-eye',
-  [KOI_SHADOW]: '--koi-shadow',
-  [KOI_RIPPLE]: '--koi-ripple',
-  [KOI_EYE_SHINE]: '--koi-eye-shine',
+  [KOI_CELL.white]: '--koi-white',
+  [KOI_CELL.red]: '--koi-red',
+  [KOI_CELL.black]: '--koi-black',
+  [KOI_CELL.gold]: '--koi-gold',
+  [KOI_CELL.finWhite]: '--koi-fin-white',
+  [KOI_CELL.finGold]: '--koi-fin-gold',
+  [KOI_CELL.finBase]: '--koi-fin-base',
+  [KOI_CELL.eye]: '--koi-eye',
+  [KOI_CELL.shadow]: '--koi-shadow',
+  [KOI_CELL.ripple]: '--koi-ripple',
+  [KOI_CELL.eyeShine]: '--koi-eye-shine',
 }
 
 const TRANSPARENT: Rgba = [0, 0, 0, 0]
@@ -68,7 +53,7 @@ export function readKoiPalette(read: (token: string) => string): KoiPalette {
     const base = parseKoiColor(read(COLOR_TOKENS[code]))
     tones[code] = {
       shades: [base, mix(base, shine), mix(base, shadow), mix(base, line)],
-      edge: mix(base, code === KOI_WHITE ? edgeWhite : edge),
+      edge: mix(base, code === KOI_CELL.white ? edgeWhite : edge),
       ray: mix(base, ray),
     }
   }

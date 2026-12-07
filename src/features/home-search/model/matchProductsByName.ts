@@ -15,10 +15,13 @@ interface Normalized {
   to: number[]
 }
 
-const LATIN = /\p{Script=Latin}/u
-const MARK = /\p{M}/u
-const WORD = /[\p{L}\p{N}]/u
-const SPACE = /\s/u
+/** Классы символов: латиница, диакритика, буква или цифра, пробел. */
+const CHAR = {
+  latin: /\p{Script=Latin}/u,
+  mark: /\p{M}/u,
+  word: /[\p{L}\p{N}]/u,
+  space: /\s/u,
+} as const
 
 function normalize(source: string): Normalized {
   const text: string[] = []
@@ -29,7 +32,7 @@ function normalize(source: string): Normalized {
   for (const char of source) {
     const start = index
     index += char.length
-    if (SPACE.test(char)) {
+    if (CHAR.space.test(char)) {
       afterLatin = false
       if (text.length > 0 && text[text.length - 1] === ' ') continue
       text.push(' ')
@@ -39,11 +42,11 @@ function normalize(source: string): Normalized {
     }
     // Название могли сохранить разложенным: буква и отдельно её знак. Знак после
     // латинской буквы — та же диакритика, его не сравниваем.
-    if (MARK.test(char) && afterLatin) {
+    if (CHAR.mark.test(char) && afterLatin) {
       to[to.length - 1] = index
       continue
     }
-    afterLatin = LATIN.test(char)
+    afterLatin = CHAR.latin.test(char)
     let lower = char.toLowerCase()
     if (lower === 'ё') lower = 'е'
     else if (lower === 'đ') lower = 'd'
@@ -70,7 +73,7 @@ function findInName(name: string, query: string): { match: NameMatch; rank: Matc
   // в «Пересыр сырный» подсвечивается «сыр» второго слова.
   let rank: MatchRank = 2
   for (let at = position; at !== -1; at = normalized.text.indexOf(query, at + 1)) {
-    const atRank: MatchRank = at === 0 ? 0 : WORD.test(normalized.text[at - 1]) ? 2 : 1
+    const atRank: MatchRank = at === 0 ? 0 : CHAR.word.test(normalized.text[at - 1]) ? 2 : 1
     if (atRank < rank) {
       rank = atRank
       position = at

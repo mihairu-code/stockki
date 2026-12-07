@@ -2,13 +2,15 @@
    Заряд сообщает только Chrome (getBattery). Энергосбережение iPhone режет кадры браузера
    до 30 в секунду, поэтому второй признак — кадры долго приходят реже раза в 26 мс. */
 
-const LOW_BATTERY_LEVEL = 0.2
-/** Медиана промежутка между кадрами браузера, с которой устройство считается экономящим. */
-const POWER_SAVING_FRAME_MS = 26
-const SAMPLE_FRAMES = 30
-/** Первое измерение — когда приложение уже загрузилось, дальше раз в полминуты. */
-const FIRST_SAMPLE_MS = 3000
-const SAMPLE_EVERY_MS = 30000
+const LOW_POWER = {
+  lowBatteryLevel: 0.2,
+  /** Медиана промежутка между кадрами браузера, с которой устройство считается экономящим. */
+  savingFrameMs: 26,
+  sampleFrames: 30,
+  /** Первое измерение — когда приложение уже загрузилось, дальше раз в полминуты. */
+  firstSampleMs: 3000,
+  sampleEveryMs: 30000,
+} as const
 
 interface BatteryState {
   level: number
@@ -20,13 +22,13 @@ interface Battery extends BatteryState {
   removeEventListener: (type: string, listener: () => void) => void
 }
 
-export const isBatteryLow = ({ level, charging }: BatteryState) => !charging && level <= LOW_BATTERY_LEVEL
+export const isBatteryLow = ({ level, charging }: BatteryState) => !charging && level <= LOW_POWER.lowBatteryLevel
 
 /** Медиана: пара долгих кадров при загрузке её не сдвигает. */
 export function isFrameRateThrottled(gapsMs: readonly number[]): boolean {
   if (gapsMs.length === 0) return false
   const sorted = [...gapsMs].sort((a, b) => a - b)
-  return sorted[Math.floor(sorted.length / 2)] >= POWER_SAVING_FRAME_MS
+  return sorted[Math.floor(sorted.length / 2)] >= LOW_POWER.savingFrameMs
 }
 
 /** onChange(true) — карпам пора уйти. Замер кадров идёт и тогда, когда пруда нет. */
@@ -67,18 +69,18 @@ export function watchLowPower(onChange: (low: boolean) => void): () => void {
     const measure = (now: number) => {
       if (last) gaps.push(now - last)
       last = now
-      if (gaps.length < SAMPLE_FRAMES) {
+      if (gaps.length < LOW_POWER.sampleFrames) {
         frame = requestAnimationFrame(measure)
         return
       }
       frame = 0
       throttled = isFrameRateThrottled(gaps)
       report()
-      timer = window.setTimeout(sample, SAMPLE_EVERY_MS)
+      timer = window.setTimeout(sample, LOW_POWER.sampleEveryMs)
     }
     frame = requestAnimationFrame(measure)
   }
-  timer = window.setTimeout(sample, FIRST_SAMPLE_MS)
+  timer = window.setTimeout(sample, LOW_POWER.firstSampleMs)
 
   return () => {
     stopped = true

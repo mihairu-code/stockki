@@ -6,22 +6,15 @@ import type { TipEvents } from '@/shared/lib/coach/tips'
 import { completeTourStep, TOUR_DONE, TOUR_STEPS } from '@/shared/lib/coach/tour'
 import type { InstallMethod } from '@/shared/lib/install/install'
 import { openSheet } from '@/shared/ui'
-import {
-  accountTipDue,
-  homeSettled,
-  MINIMAL_AT,
-  oneOffDue,
-  QUICK_BUYS_FOR_TIP,
-  SHOP_ORDER_AT,
-  TIPS_FROM_DAY,
-  weeksSince,
-} from './tipRules'
+import { accountTipDue, homeSettled, oneOffDue, TIP_THRESHOLDS, weeksSince } from './tipRules'
 
 /* Все окна обучения и советов и условия, при которых экран их предлагает; когда показать — решает очередь в shared/lib/coach. */
 
-/** Когда порядок в разделах уже начинает мешать. */
-const DRAG_PRODUCTS_AT = 7
-const DRAG_SECTIONS_AT = 3
+const FEATURE_TIP_AT = {
+  /** Когда порядок в разделах уже начинает мешать. */
+  dragProducts: 7,
+  dragSections: 3,
+} as const
 /** Если не нажали «Не напоминать». */
 const ACCOUNT_REPEAT_DAYS = 30
 
@@ -90,7 +83,7 @@ function admitted(kind: CoachKind | undefined, order: number, ctx: CoachBase): b
   // Советы — только после обучения: оно идёт подряд, и совет посреди него сбил бы с шага.
   if (kind === 'tour') return ctx.step === order
   const tipsOn = ctx.tipsEnabled && ctx.step === TOUR_DONE
-  return kind === 'tip' ? tipsOn && ctx.days >= TIPS_FROM_DAY : tipsOn
+  return kind === 'tip' ? tipsOn && ctx.days >= TIP_THRESHOLDS.fromDay : tipsOn
 }
 
 export function dueCoachRequests<C extends CoachBase>(windows: readonly CoachWindow<C>[], ctx: C): CoachRequest[] {
@@ -199,7 +192,7 @@ export const HOME_WINDOWS: readonly CoachWindow<HomeCoachContext>[] = [
     id: 'feature-drag-products',
     order: 11,
     kind: 'feature',
-    when: ({ row, products }) => row !== undefined && products.length >= DRAG_PRODUCTS_AT,
+    when: ({ row, products }) => row !== undefined && products.length >= FEATURE_TIP_AT.dragProducts,
     request: (ctx) => ({
       reveal: revealProduct(ctx, ctx.row!),
       tap: 'none',
@@ -210,7 +203,7 @@ export const HOME_WINDOWS: readonly CoachWindow<HomeCoachContext>[] = [
     id: 'feature-drag-sections',
     order: 12,
     kind: 'feature',
-    when: ({ sections }) => sections.length >= DRAG_SECTIONS_AT,
+    when: ({ sections }) => sections.length >= FEATURE_TIP_AT.dragSections,
     request: ({ t, sections }) => ({
       tap: 'none',
       steps: [{ target: `section-${sections[0].id}`, title: t('tip.title'), text: t('coach.dragSections') }],
@@ -329,7 +322,7 @@ export const HOME_WINDOWS: readonly CoachWindow<HomeCoachContext>[] = [
     id: 'tip-minimal',
     order: 107,
     kind: 'tip',
-    when: ({ products, minimal }) => products.length >= MINIMAL_AT && !minimal,
+    when: ({ products, minimal }) => products.length >= TIP_THRESHOLDS.minimalAt && !minimal,
     request: ({ t }) => ({
       tap: 'none',
       steps: [{ title: t('tip.title'), text: t('tip.minimal') }],
@@ -340,7 +333,7 @@ export const HOME_WINDOWS: readonly CoachWindow<HomeCoachContext>[] = [
     id: 'tip-mark-early',
     order: 108,
     kind: 'tip',
-    when: ({ events }) => events.quickBuys >= QUICK_BUYS_FOR_TIP,
+    when: ({ events }) => events.quickBuys >= TIP_THRESHOLDS.quickBuys,
     request: ({ t }) => ({ tap: 'none', steps: [{ title: t('tip.title'), text: t('tip.markEarly') }] }),
   },
   // Совет один, повода два: домов стало два — сразу, как предложение; дом один, но обжит — обычный совет.
@@ -387,7 +380,7 @@ export const SHOPPING_WINDOWS: readonly CoachWindow<ShoppingCoachContext>[] = [
     id: 'tip-shop-order',
     order: 105,
     kind: 'tip',
-    when: ({ entries, events }) => entries >= SHOP_ORDER_AT && !events.shoppingReordered,
+    when: ({ entries, events }) => entries >= TIP_THRESHOLDS.shopOrderAt && !events.shoppingReordered,
     request: ({ t }) => ({
       tap: 'none',
       steps: [{ target: 'shopping-list', title: t('tip.title'), text: t('tip.shopOrder') }],

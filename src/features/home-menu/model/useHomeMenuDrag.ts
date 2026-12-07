@@ -11,12 +11,14 @@ import { withOthersInOrder } from '../lib/withOthersInOrder'
 /** trash — над аватаркой, ставшей корзиной. */
 type HomeDragZone = 'row' | 'trash' | 'away'
 
-/** Корзина ловит чуть шире аватарки, px: в 44 px пальцем попасть трудно. */
-const TRASH_REACH = 12
-/** Ряд кружков по высоте — с запасом в долю кружка выше и ниже. */
-const ROW_REACH = 0.8
-/** Столько мс после броска нажатие на кружок считается концом жеста, а не выбором дома. */
-const DROP_CLICK_MS = 400
+const DRAG = {
+  /** Корзина ловит чуть шире аватарки, px: в 44 px пальцем попасть трудно. */
+  trashReach: 12,
+  /** Ряд кружков по высоте — с запасом в долю кружка выше и ниже. */
+  rowReach: 0.8,
+  /** Столько мс после броска нажатие на кружок считается концом жеста, а не выбором дома. */
+  dropClickMs: 400,
+} as const
 
 interface HomeMenuDragInput {
   /** Новый массив — только когда изменились данные. */
@@ -74,9 +76,9 @@ export function useHomeMenuDrag({ others, all, avatar, list, onTrash }: HomeMenu
     const y = start.y + delta.y
     const { trash, step } = box
     const overTrash =
-      x >= trash.left - TRASH_REACH && x <= trash.right + TRASH_REACH &&
-      y >= trash.top - TRASH_REACH && y <= trash.bottom + TRASH_REACH
-    const inRow = !overTrash && x < trash.left && Math.abs(y - (trash.top + trash.height / 2)) <= trash.height * ROW_REACH
+      x >= trash.left - DRAG.trashReach && x <= trash.right + DRAG.trashReach &&
+      y >= trash.top - DRAG.trashReach && y <= trash.bottom + DRAG.trashReach
+    const inRow = !overTrash && x < trash.left && Math.abs(y - (trash.top + trash.height / 2)) <= trash.height * DRAG.rowReach
     changeZone(overTrash ? 'trash' : inRow ? 'row' : 'away')
     if (!inRow || step <= 0) return
 
@@ -122,6 +124,6 @@ export function useHomeMenuDrag({ others, all, avatar, list, onTrash }: HomeMenu
       if (!lifted || id === drag.active) return order.indexOf(id)
       return order.filter((other) => other !== drag.active).indexOf(id)
     },
-    justDropped: () => performance.now() - droppedAt.current < DROP_CLICK_MS,
+    justDropped: () => performance.now() - droppedAt.current < DRAG.dropClickMs,
   }
 }

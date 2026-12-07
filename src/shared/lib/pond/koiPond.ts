@@ -17,29 +17,28 @@ type Breed = (typeof BREEDS)[number]
 /* Коды клеток растра. 1–4 — тело (белый, красный, чёрный, золотой); 5–7 — плавники и усики
    (белые, золотые, чёрное основание грудного плавника); 8 глаз, 9 тень на дне, 10 круги
    на воде, 11 блик в глазу. 0 — пустая вода. */
-export const KOI_WHITE = 1
-export const KOI_RED = 2
-export const KOI_BLACK = 3
-export const KOI_GOLD = 4
-export const KOI_FIN_WHITE = 5
-export const KOI_FIN_GOLD = 6
-export const KOI_FIN_BASE = 7
-export const KOI_EYE = 8
-export const KOI_SHADOW = 9
-export const KOI_RIPPLE = 10
-export const KOI_EYE_SHINE = 11
-export const KOI_CODES = 11
+export const KOI_CELL = {
+  white: 1,
+  red: 2,
+  black: 3,
+  gold: 4,
+  finWhite: 5,
+  finGold: 6,
+  finBase: 7,
+  eye: 8,
+  shadow: 9,
+  ripple: 10,
+  eyeShine: 11,
+} as const
+export const KOI_CODES = Object.keys(KOI_CELL).length
 
-const isBody = (code: number) => code >= KOI_WHITE && code <= KOI_GOLD
-const isFin = (code: number) => code >= KOI_FIN_WHITE && code <= KOI_FIN_BASE
+const isBody = (code: number) => code >= KOI_CELL.white && code <= KOI_CELL.gold
+const isFin = (code: number) => code >= KOI_CELL.finWhite && code <= KOI_CELL.finBase
 
 /* Светотень клетки тела: 0 обычный цвет, 1 блик, 2 тень, 3 линия (жабры, спинной плавник).
    У плавника в тех же битах: 0–1 — направление луча, 2–3 — насколько далеко от основания
    (к краю светлее и прозрачнее), бит 4 — клетка лежит на луче. */
-const SHADE_SHINE = 1
-const SHADE_DARK = 2
-const SHADE_LINE = 3
-const FIN_RAY = 16
+const SHADE = { shine: 1, dark: 2, line: 3, finRay: 16 } as const
 const finFade = (shade: number) => (shade >> 2) & 3
 
 interface Point {
@@ -86,9 +85,13 @@ export interface KoiFlock {
   random: () => number
 }
 
-const KOI_COUNT = 5
-const TRAIL_LIMIT = 150
-const RIPPLE_LIFE = 3.2
+const FLOCK = {
+  size: 5,
+  /** Точек в следе головы. */
+  trailLimit: 150,
+  /** Сколько секунд расходится круг на воде. */
+  rippleLife: 3.2,
+} as const
 
 /** Детерминированный генератор: одно зерно — та же стая и то же плавание. */
 function seededRandom(seed: number): () => number {
@@ -149,7 +152,7 @@ function createKoi(index: number, flock: Pick<KoiFlock, 'width' | 'height' | 'ra
 
 export function createKoiFlock(seed: number, width: number, height: number): KoiFlock {
   const flock = { width, height, random: seededRandom(seed) }
-  const fish = Array.from({ length: KOI_COUNT }, (_, index) => createKoi(index, flock))
+  const fish = Array.from({ length: FLOCK.size }, (_, index) => createKoi(index, flock))
   return { ...flock, fish, ripples: [], nextRipple: 2 }
 }
 
@@ -187,7 +190,7 @@ export function stepKoiFlock(flock: KoiFlock, dt: number): void {
     const head = koi.trail[0]
     if (Math.hypot(head.x - koi.x, head.y - koi.y) >= 1.5) {
       koi.trail.unshift({ x: koi.x, y: koi.y })
-      if (koi.trail.length > TRAIL_LIMIT) koi.trail.length = TRAIL_LIMIT
+      if (koi.trail.length > FLOCK.trailLimit) koi.trail.length = FLOCK.trailLimit
     }
   })
 
@@ -197,7 +200,7 @@ export function stepKoiFlock(flock: KoiFlock, dt: number): void {
     flock.nextRipple = 4 + random() * 5
   }
   for (const ripple of flock.ripples) ripple.age += dt
-  flock.ripples = flock.ripples.filter((ripple) => ripple.age < RIPPLE_LIFE)
+  flock.ripples = flock.ripples.filter((ripple) => ripple.age < FLOCK.rippleLife)
 }
 
 /** Профиль тела сверху: круглая голова, широкие «плечи», узкий хвостовой стебель. */
@@ -254,29 +257,29 @@ function bodyCode(koi: Koi, t: number, s: number, r: number): number {
   const py = s * r
   const sd = koi.pattern
   if (t > 0.058 && t < 0.098 && Math.abs(s) > 0.5 && Math.abs(s) < 0.8) {
-    return t < 0.072 && Math.abs(s) > 0.62 ? KOI_EYE_SHINE : KOI_EYE
+    return t < 0.072 && Math.abs(s) > 0.62 ? KOI_CELL.eyeShine : KOI_CELL.eye
   }
   const n1 = noise(px / 15 + sd, py / 13 + sd * 1.7, 1)
   const n2 = noise(px / 6 + sd * 2.3, py / 6 - sd, 2)
   const n3 = noise(px / 4 + sd, py / 4 + sd * 0.5, 3)
   switch (koi.breed.id) {
     case 'kohaku':
-      if (t > 0.86 || t < 0.02) return KOI_WHITE
-      return n1 + (t < 0.24 ? 0.12 : 0) + (n2 - 0.5) * 0.22 > 0.56 ? KOI_RED : KOI_WHITE
+      if (t > 0.86 || t < 0.02) return KOI_CELL.white
+      return n1 + (t < 0.24 ? 0.12 : 0) + (n2 - 0.5) * 0.22 > 0.56 ? KOI_CELL.red : KOI_CELL.white
     case 'tancho': {
       const dx = (t - 0.13) * L
-      return dx * dx + py * py < (0.082 * L) ** 2 ? KOI_RED : KOI_WHITE
+      return dx * dx + py * py < (0.082 * L) ** 2 ? KOI_CELL.red : KOI_CELL.white
     }
     case 'sanke':
-      if (t > 0.27 && t < 0.86 && n3 > 0.76) return KOI_BLACK
-      if (t > 0.86 || t < 0.02) return KOI_WHITE
-      return n1 + (t < 0.24 ? 0.1 : 0) > 0.58 ? KOI_RED : KOI_WHITE
+      if (t > 0.27 && t < 0.86 && n3 > 0.76) return KOI_CELL.black
+      if (t > 0.86 || t < 0.02) return KOI_CELL.white
+      return n1 + (t < 0.24 ? 0.1 : 0) > 0.58 ? KOI_CELL.red : KOI_CELL.white
     case 'showa':
-      if (t < 0.05) return KOI_WHITE
-      if (n1 > 0.6 && t < 0.86) return KOI_RED
-      return n2 + (t < 0.2 ? 0.1 : 0) > 0.63 ? KOI_WHITE : KOI_BLACK
+      if (t < 0.05) return KOI_CELL.white
+      if (n1 > 0.6 && t < 0.86) return KOI_CELL.red
+      return n2 + (t < 0.2 ? 0.1 : 0) > 0.63 ? KOI_CELL.white : KOI_CELL.black
     case 'ogon':
-      return KOI_GOLD
+      return KOI_CELL.gold
   }
 }
 
@@ -285,13 +288,13 @@ function bodyShade(koi: Koi, p: SpinePoint, s: number, cell: number): number {
   const L = koi.length
   const t = p.t
   const as = Math.abs(s)
-  if (as > 0.22 && Math.abs((t - (0.175 + 0.05 * s * s)) * L) < cell * 0.55) return SHADE_LINE
-  if (t > 0.33 && t < 0.74 && as * p.r < cell * 0.55) return SHADE_LINE
+  if (as > 0.22 && Math.abs((t - (0.175 + 0.05 * s * s)) * L) < cell * 0.55) return SHADE.line
+  if (t > 0.33 && t < 0.74 && as * p.r < cell * 0.55) return SHADE.line
   const lit = s * (p.nx * -0.6 + p.ny * -0.8)
-  if (as > 0.8) return SHADE_DARK
-  if ((as < 0.2 && t > 0.1 && t < 0.33) || lit > 0.42) return SHADE_SHINE
-  if (koi.breed.sheen && valueHash(Math.floor((t * L) / 4), Math.floor(s * 4), koi.pattern) > 0.86) return SHADE_SHINE
-  if (lit < -0.45) return SHADE_DARK
+  if (as > 0.8) return SHADE.dark
+  if ((as < 0.2 && t > 0.1 && t < 0.33) || lit > 0.42) return SHADE.shine
+  if (koi.breed.sheen && valueHash(Math.floor((t * L) / 4), Math.floor(s * 4), koi.pattern) > 0.86) return SHADE.shine
+  if (lit < -0.45) return SHADE.dark
   return 0
 }
 
@@ -358,8 +361,8 @@ export function rasterizeKoiFlock(flock: KoiFlock, previous?: KoiRaster): KoiRas
     // луч важнее перепонки, основание плавника — его кончика
     if (
       finFish[i] === fi &&
-      ((finShade[i] & FIN_RAY) > (sh & FIN_RAY) ||
-        ((finShade[i] & FIN_RAY) === (sh & FIN_RAY) && finFade(finShade[i]) < finFade(sh)))
+      ((finShade[i] & SHADE.finRay) > (sh & SHADE.finRay) ||
+        ((finShade[i] & SHADE.finRay) === (sh & SHADE.finRay) && finFade(finShade[i]) < finFade(sh)))
     ) {
       return
     }
@@ -393,8 +396,8 @@ export function rasterizeKoiFlock(flock: KoiFlock, previous?: KoiRaster): KoiRas
       for (let d = 0; d <= length; d += cell * 0.55) {
         const u = d / length
         const fade = Math.min(3, Math.floor(u * 3.6))
-        const c = darkBase && u < 0.32 ? KOI_FIN_BASE : koi.breed.fin
-        putFin(fi, base.x + dx * d, base.y + dy * d, c, direction | (fade << 2) | (ray ? FIN_RAY : 0))
+        const c = darkBase && u < 0.32 ? KOI_CELL.finBase : koi.breed.fin
+        putFin(fi, base.x + dx * d, base.y + dy * d, c, direction | (fade << 2) | (ray ? SHADE.finRay : 0))
       }
     }
   }
@@ -426,7 +429,7 @@ export function rasterizeKoiFlock(flock: KoiFlock, previous?: KoiRaster): KoiRas
     const nose = sp[0]
     for (const side of [-1, 1]) {
       const a = Math.atan2(nose.ty, nose.tx) + side * 0.75
-      const direction = rayDirection(Math.cos(a), Math.sin(a)) | FIN_RAY
+      const direction = rayDirection(Math.cos(a), Math.sin(a)) | SHADE.finRay
       for (let d = 0; d <= koi.length * 0.06; d += cell * 0.5) {
         const x = nose.x + nose.nx * nose.r * 0.45 * side + Math.cos(a) * d
         const y = nose.y + nose.ny * nose.r * 0.45 * side + Math.sin(a) * d
@@ -499,7 +502,7 @@ export function rasterizeKoiFlock(flock: KoiFlock, previous?: KoiRaster): KoiRas
   for (let y = gh - 1; y >= oy; y--) {
     for (let x = gw - 1; x >= ox; x--) {
       const i = y * gw + x
-      if (!code[i] && bodyFish[i - oy * gw - ox] >= 0) code[i] = KOI_SHADOW
+      if (!code[i] && bodyFish[i - oy * gw - ox] >= 0) code[i] = KOI_CELL.shadow
     }
   }
   // круги на воде
@@ -509,7 +512,7 @@ export function rasterizeKoiFlock(flock: KoiFlock, previous?: KoiRaster): KoiRas
     for (let a = 0; a < Math.PI * 2; a += cell / radius / 1.3) {
       const gx = Math.floor((ripple.x + Math.cos(a) * radius) / cell)
       const gy = Math.floor((ripple.y + Math.sin(a) * radius * 0.55) / cell)
-      if (gx >= 0 && gy >= 0 && gx < gw && gy < gh && !code[gy * gw + gx]) code[gy * gw + gx] = KOI_RIPPLE
+      if (gx >= 0 && gy >= 0 && gx < gw && gy < gh && !code[gy * gw + gx]) code[gy * gw + gx] = KOI_CELL.ripple
     }
   }
   return raster
@@ -539,12 +542,12 @@ export function paintKoiRaster(raster: KoiRaster, palette: KoiPalette, pixels: U
     let a = alpha
     if (isBody(c)) rgb = edge[i] ? tone.edge : tone.shades[shade[i]]
     else if (isFin(c)) {
-      rgb = shade[i] & FIN_RAY ? tone.ray : tone.shades[0]
+      rgb = shade[i] & SHADE.finRay ? tone.ray : tone.shades[0]
       a = finAlpha(shade[i], alpha)
-    } else if (c === KOI_SHADOW) {
+    } else if (c === KOI_CELL.shadow) {
       rgb = tone.shades[0]
       a = rgb[3] / 255
-    } else if (c === KOI_RIPPLE) {
+    } else if (c === KOI_CELL.ripple) {
       rgb = tone.shades[0]
       a = alpha * 0.7
     } else {

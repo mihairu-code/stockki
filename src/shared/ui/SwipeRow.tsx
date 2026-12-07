@@ -21,30 +21,33 @@ interface SwipeRowProps {
   children: ReactNode
 }
 
-/** Сдвиг, после которого жест считается свайпом, а не прокруткой или нажатием. */
-const LOCK_DISTANCE = 10
-/** Палец, который столько пролежал на месте, не свайпает: строку удерживают, чтобы перетащить. */
-const HOLD_MS = 200
-/** Отпустили дальше этой доли ширины кнопок — они остаются открытыми. */
-const OPEN_RATIO = 0.4
-/** Доля ширины строки для длинного свайпа (удаление); не ближе FULL_SWIPE_MARGIN за открытыми кнопками. */
-const FULL_SWIPE_RATIO = 0.55
-const FULL_SWIPE_MARGIN = 48
-/** Вернуться от порога удаления можно, отведя палец на столько назад: без дрожания на границе. */
-const DISARM_GAP = 24
-/** Без кнопки удаления тянуть дальше кнопок можно, но сверх их ширины — не больше чем на столько. */
-const RUBBER_LIMIT = 96
-/** Быстрый смах (пикселей в миллисекунду) и минимум его пути. */
-const FLING_SPEED = 0.45
-const FLING_DISTANCE = 36
-/** Строка уезжает, затем её место схлопывается. Те же длительности — в стилях .swipe. */
-const SLIDE_MS = 170
-const COLLAPSE_MS = 170
-/** Отскок при возврате на место; размах пропорционален пути. */
-const BOUNCE_MS = 380
-const BOUNCE_EASING = 'cubic-bezier(0.3, 1.45, 0.5, 1)'
-/** Если после удаления строка всё ещё на экране (запрос не удался), возвращаем ей вид. */
-const RESTORE_MS = 900
+/** Пороги и тайминги свайпа; расстояния — в пикселях. */
+const SWIPE = {
+  /** Сдвиг, после которого жест считается свайпом, а не прокруткой или нажатием. */
+  lockDistance: 10,
+  /** Палец, который столько пролежал на месте, не свайпает: строку удерживают, чтобы перетащить. */
+  holdMs: 200,
+  /** Отпустили дальше этой доли ширины кнопок — они остаются открытыми. */
+  openRatio: 0.4,
+  /** Доля ширины строки для длинного свайпа (удаление); не ближе fullSwipeMargin за открытыми кнопками. */
+  fullSwipeRatio: 0.55,
+  fullSwipeMargin: 48,
+  /** Вернуться от порога удаления можно, отведя палец на столько назад: без дрожания на границе. */
+  disarmGap: 24,
+  /** Без кнопки удаления тянуть дальше кнопок можно, но сверх их ширины — не больше чем на столько. */
+  rubberLimit: 96,
+  /** Быстрый смах (пикселей в миллисекунду) и минимум его пути. */
+  flingSpeed: 0.45,
+  flingDistance: 36,
+  /** Строка уезжает, затем её место схлопывается. Те же длительности — в стилях .swipe. */
+  slideMs: 170,
+  collapseMs: 170,
+  /** Отскок при возврате на место; размах пропорционален пути. */
+  bounceMs: 380,
+  bounceEasing: 'cubic-bezier(0.3, 1.45, 0.5, 1)',
+  /** Если после удаления строка всё ещё на экране (запрос не удался), возвращаем ей вид. */
+  restoreMs: 900,
+} as const
 
 type Motion = 'follow' | 'snap' | 'bounce'
 
@@ -63,7 +66,7 @@ interface Gesture {
   speed: number
 }
 
-const resist = (over: number) => over / (1 + over / RUBBER_LIMIT)
+const resist = (over: number) => over / (1 + over / SWIPE.rubberLimit)
 
 /**
  * Свайп влево открывает кнопки, дальше растягивается удаление, за порогом отпущенная строка
@@ -75,7 +78,7 @@ export function SwipeRow({ actions, disabled = false, coach, children }: SwipeRo
   const tray = useRef<HTMLDivElement>(null)
   const [revealed, setRevealed] = useState(false)
   // Кнопки прячутся по таймеру после отскока; новый свайп этот таймер отменяет.
-  const [reveal] = useState(() => createSwipeReveal(setRevealed, BOUNCE_MS))
+  const [reveal] = useState(() => createSwipeReveal(setRevealed, SWIPE.bounceMs))
   const gesture = useRef<Gesture | null>(null)
   const openOffset = useRef(0)
   /** Меряется в начале жеста, пока удаление не растянуто. */
@@ -114,9 +117,9 @@ export function SwipeRow({ actions, disabled = false, coach, children }: SwipeRo
     if (!row || !buttons) return
     // Пустая строка — переход из стилей; отскок у строки и кнопок один, иначе между ними мелькал бы зазор.
     row.style.transition =
-      motion === 'follow' ? 'none' : motion === 'bounce' ? `transform ${BOUNCE_MS}ms ${BOUNCE_EASING}` : ''
+      motion === 'follow' ? 'none' : motion === 'bounce' ? `transform ${SWIPE.bounceMs}ms ${SWIPE.bounceEasing}` : ''
     buttons.style.transition =
-      motion === 'follow' ? 'none' : motion === 'bounce' ? `width ${BOUNCE_MS}ms ${BOUNCE_EASING}` : ''
+      motion === 'follow' ? 'none' : motion === 'bounce' ? `width ${SWIPE.bounceMs}ms ${SWIPE.bounceEasing}` : ''
     row.style.transform = offset ? `translateX(${-offset}px)` : ''
     buttons.style.width = `${offset}px`
   }
@@ -175,7 +178,7 @@ export function SwipeRow({ actions, disabled = false, coach, children }: SwipeRo
     const width = root.current?.offsetWidth ?? 0
     if (prefersReducedMotion() || width === 0) {
       onDelete()
-      scheduleTimer(restoreAfterFailedDelete, RESTORE_MS)
+      scheduleTimer(restoreAfterFailedDelete, SWIPE.restoreMs)
       return
     }
     setArmed(true)
@@ -186,14 +189,14 @@ export function SwipeRow({ actions, disabled = false, coach, children }: SwipeRo
       // Высота фиксируется числом, иначе переходу не от чего считать.
       element.style.height = `${element.offsetHeight}px`
       void element.offsetHeight
-      element.style.transition = `height ${COLLAPSE_MS}ms ease, opacity ${COLLAPSE_MS}ms ease`
+      element.style.transition = `height ${SWIPE.collapseMs}ms ease, opacity ${SWIPE.collapseMs}ms ease`
       element.style.height = '0px'
       element.style.opacity = '0'
       scheduleTimer(() => {
         onDelete()
-        scheduleTimer(restoreAfterFailedDelete, RESTORE_MS)
-      }, COLLAPSE_MS)
-    }, SLIDE_MS)
+        scheduleTimer(restoreAfterFailedDelete, SWIPE.restoreMs)
+      }, SWIPE.collapseMs)
+    }, SWIPE.slideMs)
   }
 
   function runAction(action: SwipeAction) {
@@ -236,8 +239,8 @@ export function SwipeRow({ actions, disabled = false, coach, children }: SwipeRo
     const dx = event.clientX - start.x
     const dy = event.clientY - start.y
     if (!start.locked) {
-      if (Math.abs(dx) < LOCK_DISTANCE && Math.abs(dy) < LOCK_DISTANCE) return
-      const held = event.pointerType !== 'mouse' && event.timeStamp - start.at > HOLD_MS
+      if (Math.abs(dx) < SWIPE.lockDistance && Math.abs(dy) < SWIPE.lockDistance) return
+      const held = event.pointerType !== 'mouse' && event.timeStamp - start.at > SWIPE.holdMs
       // Закрытую строку двигают только влево, открытую — в обе стороны.
       const wrongWay = start.startOffset === 0 && dx > 0
       if (Math.abs(dy) >= Math.abs(dx) || wrongWay || held) {
@@ -268,8 +271,8 @@ export function SwipeRow({ actions, disabled = false, coach, children }: SwipeRo
     if (deleteAction) {
       // Строка идёт за пальцем до самого края: дальше кнопок растягивается удаление.
       start.offset = Math.min(pulled, start.rowWidth)
-      const fullSwipeAt = Math.max(start.rowWidth * FULL_SWIPE_RATIO, limit + FULL_SWIPE_MARGIN)
-      const armed = start.offset > (start.armed ? fullSwipeAt - DISARM_GAP : fullSwipeAt)
+      const fullSwipeAt = Math.max(start.rowWidth * SWIPE.fullSwipeRatio, limit + SWIPE.fullSwipeMargin)
+      const armed = start.offset > (start.armed ? fullSwipeAt - SWIPE.disarmGap : fullSwipeAt)
       if (armed !== start.armed) {
         start.armed = armed
         setArmed(armed)
@@ -287,9 +290,9 @@ export function SwipeRow({ actions, disabled = false, coach, children }: SwipeRo
     if (!start?.locked) return
     if (!cancelled && start.armed && deleteAction) return slideAwayAndDelete(deleteAction.onSelect)
     setArmed(false)
-    const flungLeft = start.speed < -FLING_SPEED && start.offset - start.startOffset > FLING_DISTANCE
-    const flungRight = start.speed > FLING_SPEED
-    const open = !cancelled && !flungRight && (flungLeft || start.offset > openWidth.current * OPEN_RATIO)
+    const flungLeft = start.speed < -SWIPE.flingSpeed && start.offset - start.startOffset > SWIPE.flingDistance
+    const flungRight = start.speed > SWIPE.flingSpeed
+    const open = !cancelled && !flungRight && (flungLeft || start.offset > openWidth.current * SWIPE.openRatio)
     if (open) snapOpen()
     else snapClosed()
   }

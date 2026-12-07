@@ -2,17 +2,23 @@ import { createStore, useStore } from '../store'
 import { DAY_MS, HOUR_MS } from '../time'
 import { readStored, writeStored } from '../storage'
 
-const SEEN_KEY = 'home-stock:coach-seen'
-/** id → время в мс, до которого совет отложен. */
-const SNOOZED_KEY = 'home-stock:coach-snoozed'
-const LAST_TIP_KEY = 'home-stock:tip-last'
-const LAST_FEATURE_KEY = 'home-stock:feature-last'
-/** Пауза после прошлого окна для накопившегося повода; окно на свежее действие не ждёт. */
-export const BACKLOG_GAP_MS = 60_000
-/** Советы — про привычки, не срочные. */
-export const TIP_GAP_MS = DAY_MS
-/** После обучения их набирается несколько, и подряд это слишком много. */
-export const FEATURE_GAP_MS = 4 * HOUR_MS
+const STORAGE_KEYS = {
+  seen: 'home-stock:coach-seen',
+  /** id → время в мс, до которого совет отложен. */
+  snoozed: 'home-stock:coach-snoozed',
+  lastTip: 'home-stock:tip-last',
+  lastFeature: 'home-stock:feature-last',
+} as const
+
+/** Паузы перед следующим окном. */
+export const GAP_MS = {
+  /** После прошлого окна для накопившегося повода; окно на свежее действие не ждёт. */
+  backlog: 60_000,
+  /** Советы — про привычки, не срочные. */
+  tip: DAY_MS,
+  /** Советы по функциям: после обучения их набирается несколько, и подряд это слишком много. */
+  feature: 4 * HOUR_MS,
+} as const
 
 /** Касание в вырезе: нажать сам элемент, листать шаги или ничего. Закрывает окно только его кнопка. */
 export type CoachTap = 'press' | 'next' | 'none'
@@ -99,8 +105,8 @@ export interface CoachPick {
 export type CoachShowable = (request: CoachRequest) => boolean
 
 /**
- * Свежий повод — сразу, накопившийся — через BACKLOG_GAP_MS; советы — с паузами TIP_GAP_MS
- * и FEATURE_GAP_MS. Из готовых — с меньшим номером; окно, которое сейчас не показать, уступает.
+ * Свежий повод — сразу, накопившийся — через GAP_MS.backlog; советы — с паузами GAP_MS.tip
+ * и GAP_MS.feature. Из готовых — с меньшим номером; окно, которое сейчас не показать, уступает.
  */
 export function pickCoach(
   candidates: readonly CoachCandidate[],
@@ -108,9 +114,9 @@ export function pickCoach(
   now: number,
   showable: CoachShowable = () => true,
 ): CoachPick {
-  const tipsFrom = memory.lastTipAt > 0 ? memory.lastTipAt + TIP_GAP_MS : 0
-  const featuresFrom = memory.lastFeatureAt > 0 ? memory.lastFeatureAt + FEATURE_GAP_MS : 0
-  const backlogFrom = memory.lastClosedAt + BACKLOG_GAP_MS
+  const tipsFrom = memory.lastTipAt > 0 ? memory.lastTipAt + GAP_MS.tip : 0
+  const featuresFrom = memory.lastFeatureAt > 0 ? memory.lastFeatureAt + GAP_MS.feature : 0
+  const backlogFrom = memory.lastClosedAt + GAP_MS.backlog
   let retryAt = Infinity
   const ready: CoachCandidate[] = []
   for (const candidate of candidates) {
@@ -131,11 +137,11 @@ export function pickCoach(
 }
 
 const candidates = createStore<readonly CoachCandidate[]>([])
-const seen = createStore<ReadonlySet<string>>(new Set(parseSeen(readStored(SEEN_KEY))))
+const seen = createStore<ReadonlySet<string>>(new Set(parseSeen(readStored(STORAGE_KEYS.seen))))
 const active = createStore<CoachRequest | null>(null)
-let snoozed = parseSnoozed(readStored(SNOOZED_KEY))
-let lastTipAt = Number(readStored(LAST_TIP_KEY)) || 0
-let lastFeatureAt = Number(readStored(LAST_FEATURE_KEY)) || 0
+let snoozed = parseSnoozed(readStored(STORAGE_KEYS.snoozed))
+let lastTipAt = Number(readStored(STORAGE_KEYS.lastTip)) || 0
+let lastFeatureAt = Number(readStored(STORAGE_KEYS.lastFeature)) || 0
 let lastClosedAt = 0
 
 /** Повторный вызов обновляет тексты, но не время повода. */
@@ -172,18 +178,18 @@ export function finishCoach(id: string, { seen: wasSeen }: { seen: boolean }): v
   if (wasSeen && request.kind !== 'tour') {
     if (request.repeatDays) {
       snoozed = { ...snoozed, [id]: now + request.repeatDays * DAY_MS }
-      writeStored(SNOOZED_KEY, JSON.stringify(snoozed))
+      writeStored(STORAGE_KEYS.snoozed, JSON.stringify(snoozed))
     } else {
       markCoachSeen(id)
     }
   }
   if (wasSeen && request.kind === 'tip') {
     lastTipAt = now
-    writeStored(LAST_TIP_KEY, String(now))
+    writeStored(STORAGE_KEYS.lastTip, String(now))
   }
   if (wasSeen && request.kind === 'feature') {
     lastFeatureAt = now
-    writeStored(LAST_FEATURE_KEY, String(now))
+    writeStored(STORAGE_KEYS.lastFeature, String(now))
   }
   lastClosedAt = now
   active.set(null)
@@ -195,7 +201,7 @@ export function markCoachSeen(id: string): void {
   if (seen.get().has(id)) return
   const next = new Set(seen.get()).add(id)
   seen.set(next)
-  writeStored(SEEN_KEY, JSON.stringify([...next]))
+  writeStored(STORAGE_KEYS.seen, JSON.stringify([...next]))
 }
 
 export const isCoachSeen = (id: string): boolean => seen.get().has(id)

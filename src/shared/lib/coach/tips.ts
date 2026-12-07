@@ -1,10 +1,12 @@
 import { createStore, useStore } from '../store'
 import { readStored, writeStored } from '../storage'
 
-/** Советы выключены — 'off', включены — ключа нет. */
-const ENABLED_KEY = 'home-stock:tips'
-/** Поводы для советов. Аналитики нет, всё остаётся на устройстве. */
-const EVENTS_KEY = 'home-stock:tip-events'
+const STORAGE_KEYS = {
+  /** Советы выключены — 'off', включены — ключа нет. */
+  enabled: 'home-stock:tips',
+  /** Поводы для советов. Аналитики нет, всё остаётся на устройстве. */
+  events: 'home-stock:tip-events',
+} as const
 /** «Закончилось» и «Куплено» с такой разницей — значит, отметили прямо в магазине. */
 export const QUICK_BUY_MS = 30 * 60 * 1000
 
@@ -57,12 +59,12 @@ export function afterBought(events: TipEvents, id: string, now: number): TipEven
   return { ...events, outAt: rest, quickBuys: events.quickBuys + (quick ? 1 : 0) }
 }
 
-const events = createStore<TipEvents>(parseTipEvents(readStored(EVENTS_KEY)))
-const enabled = createStore<boolean>(readStored(ENABLED_KEY) !== 'off')
+const events = createStore<TipEvents>(parseTipEvents(readStored(STORAGE_KEYS.events)))
+const enabled = createStore<boolean>(readStored(STORAGE_KEYS.enabled) !== 'off')
 
 function update(next: TipEvents): void {
   events.set(next)
-  writeStored(EVENTS_KEY, JSON.stringify(next))
+  writeStored(STORAGE_KEYS.events, JSON.stringify(next))
 }
 
 export const noteAppOpen = () => update({ ...events.get(), opens: events.get().opens + 1 })
@@ -78,7 +80,7 @@ export function noteBought(id: string): void {
 
 export function setTipsEnabled(on: boolean): void {
   enabled.set(on)
-  writeStored(ENABLED_KEY, on ? null : 'off')
+  writeStored(STORAGE_KEYS.enabled, on ? null : 'off')
 }
 
 export const useTipEvents = () => useStore(events)
