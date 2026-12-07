@@ -1,7 +1,7 @@
 import { memo } from 'react'
 import type { Product, ShoppingItem } from '@/shared/api'
 import { useT } from '@/shared/i18n'
-import type { ShoppingActions } from '../model/useShoppingActions'
+import type { ShoppingActions } from './useShoppingActions'
 import { ShoppingRow } from './ShoppingRow'
 
 interface ManualRowProps {

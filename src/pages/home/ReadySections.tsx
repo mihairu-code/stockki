@@ -4,7 +4,7 @@ import { useCreateSection } from '@/entities/stock'
 import { useT } from '@/shared/i18n'
 import { notify } from '@/shared/lib/toast'
 import { EmptyState, openSheet } from '@/shared/ui'
-import { initialChecks, READY_SECTIONS, sectionsToCreate, type ReadySection } from '../model/readySections'
+import { initialChecks, READY_SECTIONS, sectionsToCreate, type ReadySection } from './readySectionList'
 
 /** «Свой раздел» не создаётся сразу: иначе дом перестал бы быть пустым, и отмеченные кнопки пропали бы несозданными. */
 export function ReadySections() {

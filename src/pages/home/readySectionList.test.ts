@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { initialChecks, READY_SECTIONS, sectionsToCreate } from './readySections'
+import { initialChecks, READY_SECTIONS, sectionsToCreate } from './readySectionList'
 
 describe('готовые разделы', () => {
   it('сначала отмечены холодильник и шкаф', () => {

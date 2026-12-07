@@ -8,7 +8,7 @@ import { useT } from '@/shared/i18n'
 import { SORT_TRANSITION } from '@/shared/lib/drag/dragMotion'
 import { sameItems } from '@/shared/lib/sameItems'
 import { AddRow, openSheet } from '@/shared/ui'
-import type { ProductActions } from '../model/useProductActions'
+import type { ProductActions } from './useProductActions'
 import { ProductRow } from './ProductRow'
 import { SectionHeading } from './SectionHeading'
 

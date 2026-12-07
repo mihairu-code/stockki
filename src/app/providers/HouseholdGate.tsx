@@ -8,7 +8,7 @@ import {
   rememberHousehold,
   useLastHomeLeft,
 } from '@/entities/homes'
-import { NoHomesPage } from '@/pages/no-homes'
+import { NoHomesPage } from '@/pages/start'
 import { membershipsQuery, prefetchHome, type User } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { notify } from '@/shared/lib/toast'

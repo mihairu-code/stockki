@@ -1,7 +1,7 @@
 import type { MergeKeep, MergePreview } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { AuthScreen, ConfirmSheet, openSheet, RowText, useActiveSheet } from '@/shared/ui'
-import { fateOf, homeNames, homeSummary } from '../lib/mergeText'
+import { fateOf, homeNames, homeSummary } from './mergeText'
 
 interface MergeChoicePageProps {
   email: string

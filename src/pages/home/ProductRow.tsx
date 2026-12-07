@@ -5,7 +5,7 @@ import type { NameMatch } from '@/features/stock'
 import { isPendingProduct, type Product } from '@/shared/api'
 import { useT, type MessageKey } from '@/shared/i18n'
 import { ListRow } from '@/shared/ui'
-import type { ProductActions } from '../model/useProductActions'
+import type { ProductActions } from './useProductActions'
 
 interface ProductRowProps {
   product: Product

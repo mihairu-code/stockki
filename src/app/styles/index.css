@@ -30,8 +30,8 @@
 @import '../../features/feedback/feedbackSheet.css';
 @import '../layout/header.css';
 @import '../layout/tabBar.css';
-@import '../../pages/home/ui/home.css';
-@import '../../pages/settings/ui/settings.css';
-@import '../../pages/welcome/ui/welcome.css';
-@import '../../pages/no-homes/ui/noHomes.css';
+@import '../../pages/home/home.css';
+@import '../../pages/settings/settings.css';
+@import '../../pages/start/welcome.css';
+@import '../../pages/start/noHomes.css';
 @import '../layout/appLayout.css';
