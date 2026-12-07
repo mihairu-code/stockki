@@ -246,17 +246,20 @@ function withinOneEdit(a: string, b: string): boolean {
   return long.slice(i + 1) === short.slice(i)
 }
 
-const EXACT = 100
-/** «масло оливковое» — прежде всего масло. */
-const FIRST_WORD_BONUS = 20
-const LANG_BONUS = 3
+/** Веса подбора: совпадение основы, первое слово названия, язык интерфейса. */
+const SCORE = {
+  exact: 100,
+  /** «масло оливковое» — прежде всего масло. */
+  firstWordBonus: 20,
+  langBonus: 3,
+} as const
 
 function stemScore(word: string, stem: string): number {
   if (word.startsWith(stem)) {
     // Короткая основа («кол», «вин», «egg») не должна цеплять длинные чужие слова
     // («колбаса», «виноград», «eggplant»).
     if (stem.length <= 3 && word.length > stem.length + 3) return 0
-    return EXACT + stem.length
+    return SCORE.exact + stem.length
   }
   // Название ещё набирают: «мо» → молоко, морковь, мороженое.
   if (word.length >= 2 && stem.startsWith(word)) return 50 + word.length
@@ -266,7 +269,7 @@ function stemScore(word: string, stem: string): number {
 const EN_ENDINGS = new Set(['', 's', 'es', 'y', 'ies'])
 
 function pluralScore(word: string, stem: string): number {
-  if (word.startsWith(stem) && EN_ENDINGS.has(word.slice(stem.length))) return EXACT + stem.length
+  if (word.startsWith(stem) && EN_ENDINGS.has(word.slice(stem.length))) return SCORE.exact + stem.length
   if (word.length >= 2 && stem.startsWith(word)) return 50 + word.length
   return 0
 }
@@ -300,7 +303,7 @@ interface Hit {
 }
 
 const at = (position: number, length: number, penalty = 0): Hit => ({
-  score: EXACT + length - penalty + (position === 0 ? FIRST_WORD_BONUS : 0),
+  score: SCORE.exact + length - penalty + (position === 0 ? SCORE.firstWordBonus : 0),
   confident: position === 0,
 })
 const typing = (text: string): Hit => ({ score: 50 + text.length, confident: false })
@@ -335,7 +338,7 @@ export function suggestEmojis(name: string, { limit = 11, lang }: SuggestOptions
   }
 
   for (const dict of DICTIONARIES) {
-    const bonus = dict.lang === lang ? LANG_BONUS : 0
+    const bonus = dict.lang === lang ? SCORE.langBonus : 0
 
     if (dict.mode === 'sub') {
       if (!cjk) continue
@@ -386,8 +389,8 @@ export function suggestEmojis(name: string, { limit = 11, lang }: SuggestOptions
           const value = score(word, entry.word)
           if (value === 0) continue
           const hit: Hit = {
-            score: value + (index === 0 ? FIRST_WORD_BONUS : 0),
-            confident: value >= EXACT && index === 0,
+            score: value + (index === 0 ? SCORE.firstWordBonus : 0),
+            confident: value >= SCORE.exact && index === 0,
           }
           if (record(entry, hit, bonus)) found = true
         }
