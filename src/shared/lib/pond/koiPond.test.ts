@@ -1,13 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { parseKoiColor, readKoiPalette } from './koiPalette'
 import {
+  KOI_CELL,
   createKoiFlock,
-  KOI_BLACK,
-  KOI_GOLD,
   KOI_PIXEL,
-  KOI_RED,
-  KOI_SHADOW,
-  KOI_WHITE,
   paintKoiRaster,
   rasterizeKoiFlock,
   stepKoiFlock,
@@ -39,7 +35,7 @@ describe('пруд с карпами', () => {
 
   it('в пруду пять пород: белые с красным, чёрные пятна, золотой огон и тени на дне', () => {
     const codes = new Set(swim(5, 1).code)
-    for (const code of [KOI_WHITE, KOI_RED, KOI_BLACK, KOI_GOLD, KOI_SHADOW]) expect(codes).toContain(code)
+    for (const code of [KOI_CELL.white, KOI_CELL.red, KOI_CELL.black, KOI_CELL.gold, KOI_CELL.shadow]) expect(codes).toContain(code)
   })
 
   it('палитра из токенов: тело с прозрачностью --koi-alpha, вода прозрачная', () => {
@@ -50,7 +46,7 @@ describe('пруд с карпами', () => {
     paintKoiRaster(raster, palette, pixels)
     const water = raster.code.indexOf(0)
     expect(pixels[water * 4 + 3]).toBe(0)
-    const white = raster.code.findIndex((code, i) => code === KOI_WHITE && !raster.edge[i])
+    const white = raster.code.findIndex((code, i) => code === KOI_CELL.white && !raster.edge[i])
     expect(pixels[white * 4 + 3]).toBe(Math.round(0.429 * 255))
   })
 
