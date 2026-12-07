@@ -1,16 +1,16 @@
 import { useEffectEvent, useLayoutEffect, useState, type RefObject } from 'react'
-import { placeCoach, SPOT_PAD, type CoachPlacement } from '@/shared/lib/coach/placeCoach'
+import { COACH_SPACING, placeCoach, type CoachPlacement } from '@/shared/lib/coach/placeCoach'
 
 export interface CoachLayout extends CoachPlacement {
   /** Скругление выреза: как у элемента, у круглых и «таблеток» — полное. */
   radius: string
 }
 
-/** Вырез шире элемента на SPOT_PAD — скругление растёт на столько же, чтобы кольцо шло ровно. */
+/** Вырез шире элемента на COACH_SPACING.spotPad — скругление растёт на столько же, чтобы кольцо шло ровно. */
 function spotRadius(target: HTMLElement): string {
   const radius = parseFloat(getComputedStyle(target).borderTopLeftRadius) || 0
   const { height } = target.getBoundingClientRect()
-  return radius * 2 >= height ? '999px' : `${radius + SPOT_PAD}px`
+  return radius * 2 >= height ? '999px' : `${radius + COACH_SPACING.spotPad}px`
 }
 
 /**

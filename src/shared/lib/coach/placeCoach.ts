@@ -1,9 +1,14 @@
-/** Вырез шире элемента на столько с каждой стороны. */
-export const SPOT_PAD = 6
-/** Под стрелку. */
-const GAP = 12
-const EDGE = 12
-const ARROW_INSET = 20
+/** Отступы окна подсказки, px. */
+export const COACH_SPACING = {
+  /** Вырез шире элемента на столько с каждой стороны. */
+  spotPad: 6,
+  /** Между вырезом и пузырём — под стрелку. */
+  gap: 12,
+  /** От края экрана. */
+  edge: 12,
+  /** Стрелка не ближе к углу пузыря. */
+  arrowInset: 20,
+} as const
 
 export interface Box {
   left: number
@@ -38,29 +43,29 @@ const clamp = (value: number, min: number, max: number) => Math.min(Math.max(val
 /** Чистая функция: размеры меряет вызывающий. */
 export function placeCoach({ target, viewport, bubble, reserved }: CoachPlacementInput): CoachPlacement {
   const spot = {
-    left: target.left - SPOT_PAD,
-    top: target.top - SPOT_PAD,
-    width: target.width + SPOT_PAD * 2,
-    height: target.height + SPOT_PAD * 2,
+    left: target.left - COACH_SPACING.spotPad,
+    top: target.top - COACH_SPACING.spotPad,
+    width: target.width + COACH_SPACING.spotPad * 2,
+    height: target.height + COACH_SPACING.spotPad * 2,
   }
   const spotBottom = spot.top + spot.height
   const floor = viewport.height - reserved.bottom
 
   let side: CoachSide
   let top: number
-  if (spotBottom + GAP + bubble.height <= floor) {
+  if (spotBottom + COACH_SPACING.gap + bubble.height <= floor) {
     side = 'below'
-    top = spotBottom + GAP
-  } else if (spot.top - GAP - bubble.height >= reserved.top) {
+    top = spotBottom + COACH_SPACING.gap
+  } else if (spot.top - COACH_SPACING.gap - bubble.height >= reserved.top) {
     side = 'above'
-    top = spot.top - GAP - bubble.height
+    top = spot.top - COACH_SPACING.gap - bubble.height
   } else {
     side = 'dock'
-    top = Math.max(reserved.top, floor - EDGE - bubble.height)
+    top = Math.max(reserved.top, floor - COACH_SPACING.edge - bubble.height)
   }
 
   const center = spot.left + spot.width / 2
-  const left = clamp(center - bubble.width / 2, EDGE, viewport.width - EDGE - bubble.width)
-  const arrow = side === 'dock' ? null : clamp(center - left, ARROW_INSET, bubble.width - ARROW_INSET)
+  const left = clamp(center - bubble.width / 2, COACH_SPACING.edge, viewport.width - COACH_SPACING.edge - bubble.width)
+  const arrow = side === 'dock' ? null : clamp(center - left, COACH_SPACING.arrowInset, bubble.width - COACH_SPACING.arrowInset)
   return { spot, side, left, top, arrow }
 }

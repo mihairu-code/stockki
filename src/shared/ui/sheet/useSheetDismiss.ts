@@ -1,20 +1,23 @@
 import { useEffect, type RefObject } from 'react'
 import { closeSheet } from './sheetStore'
 
-/** Сдвиг, после которого жест считается начатым. */
-const SLOP = 6
-/** На поле — больше: дрожание пальца не должно стать жестом шторки. */
-const FIELD_SLOP = 12
-/** Палец, который столько пролежал на поле, двигает курсор или выделение, а не шторку. */
-const FIELD_HOLD_MS = 300
-/** Насколько нужно стянуть шторку, чтобы она закрылась: доля высоты, но не больше этого. */
-const CLOSE_DISTANCE = 140
-const CLOSE_RATIO = 0.3
-/** Стянуть шторку можно только из верхней части: ниже поля и кнопки. */
-const PULL_ZONE_RATIO = 0.35
-/** Быстрый смах вниз закрывает и с меньшего расстояния (пикселей в миллисекунду). */
-const FLING_SPEED = 0.5
-const CLOSE_MS = 180
+/** Пороги и тайминги жеста закрытия шторки; расстояния — в пикселях. */
+const DISMISS = {
+  /** Сдвиг, после которого жест считается начатым. */
+  slop: 6,
+  /** На поле — больше: дрожание пальца не должно стать жестом шторки. */
+  fieldSlop: 12,
+  /** Палец, который столько пролежал на поле, двигает курсор или выделение, а не шторку. */
+  fieldHoldMs: 300,
+  /** Насколько нужно стянуть шторку, чтобы она закрылась: доля высоты, но не больше closeDistance. */
+  closeDistance: 140,
+  closeRatio: 0.3,
+  /** Стянуть шторку можно только из верхней части: ниже поля и кнопки. */
+  pullZoneRatio: 0.35,
+  /** Быстрый смах вниз закрывает и с меньшего расстояния (пикселей в миллисекунду). */
+  flingSpeed: 0.5,
+  closeMs: 180,
+} as const
 
 const isField = (target: EventTarget | null) =>
   target instanceof Element && target.closest('input, select, textarea') !== null
@@ -62,7 +65,7 @@ export function useSheetDismiss(ref: RefObject<HTMLDialogElement | null>): void 
         backdrop: event.target === sheet,
         field: isField(event.target),
         sideways: scrollsSideways(event.target),
-        inPullZone: touch.clientY - box.top <= box.height * PULL_ZONE_RATIO,
+        inPullZone: touch.clientY - box.top <= box.height * DISMISS.pullZoneRatio,
       }
       pulling = false
       offset = 0
@@ -77,9 +80,9 @@ export function useSheetDismiss(ref: RefObject<HTMLDialogElement | null>): void 
       const dx = touch.clientX - start.x
       const dy = touch.clientY - start.y
       if (!pulling) {
-        const slop = start.field ? FIELD_SLOP : SLOP
+        const slop = start.field ? DISMISS.fieldSlop : DISMISS.slop
         if (Math.abs(dx) < slop && Math.abs(dy) < slop) return
-        if (start.field && (event.timeStamp - start.at > FIELD_HOLD_MS || Math.abs(dx) >= Math.abs(dy))) {
+        if (start.field && (event.timeStamp - start.at > DISMISS.fieldHoldMs || Math.abs(dx) >= Math.abs(dy))) {
           // Курсор, выделение и прокрутка текста вбок — дело браузера. С поля шторку тянут
           // только сразу и вниз; движение вверх ниже не даст уйти странице под шторкой.
           start = null
@@ -113,11 +116,11 @@ export function useSheetDismiss(ref: RefObject<HTMLDialogElement | null>): void 
       if (!wasPulling) return
 
       delete sheet.dataset.pulling
-      const far = offset > Math.min(CLOSE_DISTANCE, sheet.offsetHeight * CLOSE_RATIO)
-      if (far || (speed > FLING_SPEED && offset > SLOP * 5)) {
-        sheet.style.transition = `transform ${CLOSE_MS}ms ease-in`
+      const far = offset > Math.min(DISMISS.closeDistance, sheet.offsetHeight * DISMISS.closeRatio)
+      if (far || (speed > DISMISS.flingSpeed && offset > DISMISS.slop * 5)) {
+        sheet.style.transition = `transform ${DISMISS.closeMs}ms ease-in`
         sheet.style.transform = 'translateY(100%)'
-        closing = window.setTimeout(closeSheet, CLOSE_MS)
+        closing = window.setTimeout(closeSheet, DISMISS.closeMs)
       } else {
         sheet.style.transform = ''
       }

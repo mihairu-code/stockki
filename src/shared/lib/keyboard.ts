@@ -15,15 +15,18 @@
  *    data-keyboard-overlay; поле прямо на странице браузер по-прежнему двигает сам.
  */
 
-/** Меньше этого от высоты экрана отнимают панели браузера, а не клавиатура. */
-const MIN_KEYBOARD = 120
-/** Сколько после смены фокуса клавиатура ещё двигается. */
-const SETTLE_MS = 1200
-const STEP_MS = 80
-/** Промах меньше этого — погрешность округления, а не ошибка положения. */
-const MISS_TOLERANCE = 2
-/** На записи шторка промахивалась на 141 pt. */
-const MAX_CORRECTION = 200
+/** Замеры клавиатуры; расстояния — в CSS-пикселях. */
+const MEASURE = {
+  /** Меньше этого от высоты экрана отнимают панели браузера, а не клавиатура. */
+  minKeyboard: 120,
+  /** Сколько после смены фокуса клавиатура ещё двигается, и шаг перемера. */
+  settleMs: 1200,
+  stepMs: 80,
+  /** Промах меньше этого — погрешность округления, а не ошибка положения. */
+  missTolerance: 2,
+  /** На записи шторка промахивалась на 141 pt. */
+  maxCorrection: 200,
+} as const
 
 export interface ViewportReading {
   /** Высота экрана, к низу которого прижата шторка. */
@@ -44,7 +47,7 @@ export function sheetPlacement({ layout, height, offsetTop }: ViewportReading): 
   return {
     inset: Math.max(0, Math.round(layout - (offsetTop + height))),
     visible: Math.round(height),
-    keyboard: layout - height >= MIN_KEYBOARD,
+    keyboard: layout - height >= MEASURE.minKeyboard,
   }
 }
 
@@ -78,9 +81,9 @@ const opensKeyboard = (element: Element | null) =>
 /** Промах низа шторки мимо низа видимой части; поправки копятся, пока клавиатура открыта. */
 export function nextCorrection(correction: number, miss: number, keyboard: boolean): number {
   if (!keyboard) return 0
-  if (Math.abs(miss) <= MISS_TOLERANCE) return correction
+  if (Math.abs(miss) <= MEASURE.missTolerance) return correction
   // Если шторка не двигается от поправки, промах повторялся бы, и она уехала бы за верхний край.
-  return Math.max(-MAX_CORRECTION, Math.min(MAX_CORRECTION, correction + miss))
+  return Math.max(-MEASURE.maxCorrection, Math.min(MEASURE.maxCorrection, correction + miss))
 }
 
 /** `frameTop` — верх мерки: в приложении с экрана «Домой» он уезжает вместе со сдвигом. */
@@ -159,14 +162,14 @@ export function trackKeyboard(): void {
         window.clearInterval(timer)
         timer = 0
       }
-    }, STEP_MS)
+    }, MEASURE.stepMs)
   }
 
   function onFocusChange(event: FocusEvent) {
     if (overlay && event.type === 'focusin' && opensKeyboard(event.target as Element)) {
       overlay.overlaysContent = placedHere(event.target)
     }
-    settleUntil = performance.now() + SETTLE_MS
+    settleUntil = performance.now() + MEASURE.settleMs
     watch()
   }
 
